@@ -7,23 +7,23 @@
 get.pp.link(Rsim.scenario, predator, prey)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data..}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data..}
 
 \item{predator}{A character string specifying the name of the predator group.}
 
 \item{prey}{A character string specifying the name of the prey group.}
 }
 \value{
-A numeric scalar (or vector) representing the internal link index 
-  associated with the specified predator-prey interaction.
+A numeric scalar (or vector) representing the internal link index
+associated with the specified predator-prey interaction.
 }
 \description{
-Retrieves the numeric index of a specific predator-prey interaction from the 
+Retrieves the numeric index of a specific predator-prey interaction from the
 model's internal diet network structure.
 }
 \details{
-This helper function scans the internal C++ 0-indexed arrays (`PreyFrom` and 
-`PreyTo`), converts them to 1-based R indices to look up the corresponding 
-species names in `spname`, and returns the link index (or indices) where 
+This helper function scans the internal C++ 0-indexed arrays (\code{PreyFrom} and
+\code{PreyTo}), converts them to 1-based R indices to look up the corresponding
+species names in \code{spname}, and returns the link index (or indices) where
 both the predator and prey match the requested strings.
 }

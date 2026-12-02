@@ -15,7 +15,7 @@ rsim.mort(Rsim.output, group)
 a numeric matrix of annual (rows) biomass removed by each predator group (columns)
 }
 \description{
-Extracts a matrix of biomass removed (in model biomass units) for a particular 
+Extracts a matrix of biomass removed (in model biomass units) for a particular
 prey by each of its predators from the Rsim model output of \code{\link{rsim.run}()}.
 }
 \examples{

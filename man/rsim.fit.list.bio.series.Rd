@@ -7,22 +7,24 @@
 rsim.fit.list.bio.series(Rsim.scenario)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` simulation scene list object containing 
+\item{Rsim.scenario}{An \code{Rsim} simulation scene list object containing
 the fitting data setup.}
 }
 \value{
-A list containing three elements: 
-  * `groups`: A character vector of unique species/groups.
-  * `sources`: A character vector of unique survey sources.
-  * `all`: A character vector of unique combinations (`"Group:Source"`).
+A list containing three elements:
+\itemize{
+\item \code{groups}: A character vector of unique species/groups.
+\item \code{sources}: A character vector of unique survey sources.
+\item \code{all}: A character vector of unique combinations (\code{"Group:Source"}).
+}
 }
 \description{
-Extracts all unique groups, survey sources, and combined identifiers from 
-the biomass fitting data within an `Rsim` simulation scene.
+Extracts all unique groups, survey sources, and combined identifiers from
+the biomass fitting data within an \code{Rsim} simulation scene.
 }
 \details{
-This helper function reads the `Group` and `Source` columns from the 
-`scene$fitting$Biomass` data frame. It returns a summary list containing 
-the unique functional groups, the unique survey sources, and the unique 
-combinations of the two formatted as `"Group:Source"`.
+This helper function reads the \code{Group} and \code{Source} columns from the
+\code{scene$fitting$Biomass} data frame. It returns a summary list containing
+the unique functional groups, the unique survey sources, and the unique
+combinations of the two formatted as \code{"Group:Source"}.
 }

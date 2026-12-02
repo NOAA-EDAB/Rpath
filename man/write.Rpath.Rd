@@ -27,7 +27,7 @@ If \code{morts} = F, output reflects the basic parameters of the mass-balanced m
 \item{GE}{Vector of gross efficiency values (production:comsumption ratios) for each modeled group}
 \item{Removals}{Vector of total fishery removals for each modeled group}
 
-If \code{morts} = T, output reflects calculated mortality values for each group. 
+If \code{morts} = T, output reflects calculated mortality values for each group.
 The number of columns will vary based on how many predators are in the model.
 \item{Group}{Vector of group names}
 \item{M0}{Vector of natural mortality for each group. Natural mortality = PB * (1-EE)}

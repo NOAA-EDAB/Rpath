@@ -7,24 +7,26 @@
 read.fitting.catch(Rsim.scenario, catch_data)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing simulation parameters and setup.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing simulation parameters and setup.}
 
-\item{catch_data}{A `data.frame` containing catch observation data. Expected to contain 
-the columns: `Group`, `Year`, `Value`, `Stdev`, and `Scale`.}
+\item{catch_data}{A \code{data.frame} containing catch observation data. Expected to contain
+the columns: \code{Group}, \code{Year}, \code{Value}, \code{Stdev}, and \code{Scale}.}
 }
 \value{
-Modifies and returns the Rsim.scenario, attaching the formatted data frame 
-  to `Rsim.scenario$fitting$Catch` with additional calculated columns (`obs`, `sd`, `wt`).
+Modifies and returns the Rsim.scenario, attaching the formatted data frame
+to \code{Rsim.scenario$fitting$Catch} with additional calculated columns (\code{obs}, \code{sd}, \code{wt}).
 }
 \description{
-Reads, cleans, and formats catch observation data to prepare it for model 
-fitting within an `Rpath` simulation scene object.
+Reads, cleans, and formats catch observation data to prepare it for model
+fitting within an \code{Rpath} simulation scene object.
 }
 \details{
-The function performs several filtering and data-cleaning steps on `cdat`:
-* Drops species/groups in the data that are not present in the model.
-* Removes rows containing `NA` in the `Value` column.
-* Filters out observations that fall outside the model's defined run years.
-* Calculates `obs` (observed catch) by multiplying `Value` by `Scale`.
-* Calculates `sd` (standard deviation) by multiplying `Stdev` by `Scale`.
+The function performs several filtering and data-cleaning steps on \code{cdat}:
+\itemize{
+\item Drops species/groups in the data that are not present in the model.
+\item Removes rows containing \code{NA} in the \code{Value} column.
+\item Filters out observations that fall outside the model's defined run years.
+\item Calculates \code{obs} (observed catch) by multiplying \code{Value} by \code{Scale}.
+\item Calculates \code{sd} (standard deviation) by multiplying \code{Stdev} by \code{Scale}.
+}
 }

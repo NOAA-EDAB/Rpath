@@ -7,23 +7,23 @@
 rsim.fit.update(values, species, vartype, Rsim.scenario)
 }
 \arguments{
-\item{values}{A numeric vector of parameter values or modifiers.  For 
-a parameter of vartype `"mzero"`, the unit of the value is a mortality
-rate.  Values for `"predvul"`, `"preyvul"`, and `"ppvul"` are log-scaled
+\item{values}{A numeric vector of parameter values or modifiers.  For
+a parameter of vartype \code{"mzero"}, the unit of the value is a mortality
+rate.  Values for \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are log-scaled
 vulnerabilities.}
 
-\item{species}{A character vector indicating the species/groups to modify 
-(or string representations of numeric link indices for `"ppvul"`).}
+\item{species}{A character vector indicating the species/groups to modify
+(or string representations of numeric link indices for \code{"ppvul"}).}
 
-\item{vartype}{A character vector indicating the types of parameters to modify. 
-Currently supported parmaters are `"mzero"`, `"predvul"`, `"preyvul"`, and 
-`"ppvul"`.}
+\item{vartype}{A character vector indicating the types of parameters to modify.
+Currently supported parmaters are \code{"mzero"}, \code{"predvul"}, \code{"preyvul"}, and
+\code{"ppvul"}.}
 
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
 }
 \value{
-Modifies and returns the complete `Rsim.scenario` object with updated 
-  vulnerability and mortality parameters.
+Modifies and returns the complete \code{Rsim.scenario} object with updated
+vulnerability and mortality parameters.
 }
 \description{
 A function that applies fit variables to an Rsim scenario, returning a
@@ -31,9 +31,9 @@ new scenario object.
 }
 \details{
 This function translates the defined fitting variables into the appropriate
-variables of an Rsim.scenario object.  In particular, applying an `"mzero"`
+variables of an Rsim.scenario object.  In particular, applying an \code{"mzero"}
 parameter to a species replaces the Rsim.scenario$params$MzeroMort paramter
-for that species. `"predvul"`, `"preyvul"`, and `"ppvul"` are applied using
+for that species. \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are applied using
 the formula for each predator/prey link \code{Rsim.scenario$params$VV(predator, prey) =   
 (1 + exp(log(Rsim.scenario$params$VV(predator, prey)-1) + preddiff + preydiff + ppdiff))}
 }

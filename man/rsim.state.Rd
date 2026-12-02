@@ -12,14 +12,14 @@ rsim.state(params)
 \value{
 S3 object class \code{Rsim.state}, a list of 3 objects:
 \itemize{
- \item{\code{Biomass}, numeric vector of initial biomass by biomass group}
- \item{\code{N}, numeric vector of initial numbers by biomass group}
- \item{\code{Ftime}, numeric vector of initial feeding time parameter by biomass group}
+\item{\code{Biomass}, numeric vector of initial biomass by biomass group}
+\item{\code{N}, numeric vector of initial numbers by biomass group}
+\item{\code{Ftime}, numeric vector of initial feeding time parameter by biomass group}
 }
 }
 \description{
-Creates a matrix of starting state variables used by Rsim, including initial 
-biomass and numbers by group, as well as feeding time (Ftime). Default initial 
+Creates a matrix of starting state variables used by Rsim, including initial
+biomass and numbers by group, as well as feeding time (Ftime). Default initial
 values: N = 0, Ftime = 1
 }
 \examples{

@@ -7,25 +7,25 @@
 rsim.fit.obj.species(Rsim.scenario, Rsim.output, species = NULL)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
 
 \item{Rsim.output}{An Rsim simulation output to be evaluated.}
 
-\item{species}{A character vector of species or group names to extract. Defaults to `NULL`.}
+\item{species}{A character vector of species or group names to extract. Defaults to \code{NULL}.}
 }
 \value{
-A list containing two data frames (`Biomass` and `Catch`) representing 
-  the detailed observation-level fit data filtered to the requested species.
+A list containing two data frames (\code{Biomass} and \code{Catch}) representing
+the detailed observation-level fit data filtered to the requested species.
 }
 \description{
-Runs the objective function and extracts the detailed, row-by-row fit scores 
-strictly for specific species or functional groups from both the Biomass 
+Runs the objective function and extracts the detailed, row-by-row fit scores
+strictly for specific species or functional groups from both the Biomass
 and Catch data.
 }
 \details{
-This function acts as a filter on top of `rsim.fit.obj()`. It runs the base 
-objective function in verbose mode to calculate the individual negative 
-log-likelihoods for all observation data. It then subsets the resulting 
-`Biomass` and `Catch` data frames, returning only the rows where the `Group` 
-matches the provided `species` vector.
+This function acts as a filter on top of \code{rsim.fit.obj()}. It runs the base
+objective function in verbose mode to calculate the individual negative
+log-likelihoods for all observation data. It then subsets the resulting
+\code{Biomass} and \code{Catch} data frames, returning only the rows where the \code{Group}
+matches the provided \code{species} vector.
 }

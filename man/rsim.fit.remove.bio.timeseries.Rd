@@ -7,23 +7,23 @@
 rsim.fit.remove.bio.timeseries(Rsim.scenario, timeseries)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data setup.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data setup.}
 
-\item{timeseries}{A character vector of `ID` strings representing the timeseries 
-to be removed (e.g., `"SpeciesName:SurveySource"`).  Existing timeseries
-IDs can be listed using the `rsim.fit.list.bio.series` function.}
+\item{timeseries}{A character vector of \code{ID} strings representing the timeseries
+to be removed (e.g., \code{"SpeciesName:SurveySource"}).  Existing timeseries
+IDs can be listed using the \code{rsim.fit.list.bio.series} function.}
 }
 \value{
-Modifies and returns the `Rsim.scenario` object, with the specified timeseries 
-  removed from the `Rsim.scenario$fitting$Biomass` data frame.
+Modifies and returns the \code{Rsim.scenario} object, with the specified timeseries
+removed from the \code{Rsim.scenario$fitting$Biomass} data frame.
 }
 \description{
-Removes specific biomass observation timeseries from an `Rsim` scenario 
+Removes specific biomass observation timeseries from an \code{Rsim} scenario
 object based on their unique identification strings.
 }
 \details{
-This is a utility function used to drop specific observation datasets (e.g., 
-a specific survey for a specific species) prior to running a model fit. 
-It filters the `scene$fitting$Biomass` data frame, keeping only the rows 
-where the `ID` does NOT match the values provided in the `timeseries` argument.
+This is a utility function used to drop specific observation datasets (e.g.,
+a specific survey for a specific species) prior to running a model fit.
+It filters the \code{scene$fitting$Biomass} data frame, keeping only the rows
+where the \code{ID} does NOT match the values provided in the \code{timeseries} argument.
 }

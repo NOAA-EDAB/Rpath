@@ -7,27 +7,29 @@
 fitcatch.to.forcecatch(Rsim.scenario, Rpath)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the observed fishing data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the observed fishing data.}
 
-\item{Rpath}{A balanced `Rpath` model object containing base biomass and landings.}
+\item{Rpath}{A balanced \code{Rpath} model object containing base biomass and landings.}
 }
 \value{
-Modifies and returns the `Rsim.scenario` object with updated 
-  `ForcedEffort`, `ForcedFRate`, and `ForcedCatch` matrices.
+Modifies and returns the \code{Rsim.scenario} object with updated
+\code{ForcedEffort}, \code{ForcedFRate}, and \code{ForcedCatch} matrices.
 }
 \description{
 Performs 3 steps:  Sets effort to 0, sets default F, sets catch.
-Integrates observed catch data into an `Rpath` simulation scene by zeroing 
-out effort, setting a baseline fishing mortality rate, and forcing specific 
+Integrates observed catch data into an \code{Rpath} simulation scene by zeroing
+out effort, setting a baseline fishing mortality rate, and forcing specific
 catches for observation years.
 }
 \details{
 The function modifies the fishing parameters of the simulation by:
-1. Setting all gear effort (`ForcedEffort`) to zero.
-2. Calculating a baseline Fishing Mortality rate (F) for all living and detrital 
-   groups based on the balanced `Rpath` model (`(Landings + Discards) / Biomass`).
-3. Assigning this calculated F to the `ForcedFRate` matrix for all years.
-4. Overriding specific years and groups with empirical catch data (`fitting$Catch$obs`).
-   For these targeted overrides, the `ForcedFRate` is set to 0 to allow the 
-   forced catch to drive the simulation.
+\enumerate{
+\item Setting all gear effort (\code{ForcedEffort}) to zero.
+\item Calculating a baseline Fishing Mortality rate (F) for all living and detrital
+groups based on the balanced \code{Rpath} model (\code{(Landings + Discards) / Biomass}).
+\item Assigning this calculated F to the \code{ForcedFRate} matrix for all years.
+\item Overriding specific years and groups with empirical catch data (\code{fitting$Catch$obs}).
+For these targeted overrides, the \code{ForcedFRate} is set to 0 to allow the
+forced catch to drive the simulation.
+}
 }

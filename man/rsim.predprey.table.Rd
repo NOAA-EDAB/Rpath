@@ -7,7 +7,7 @@
 rsim.predprey.table(Rsim.scenario, pred = NULL, prey = NULL)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
 
 \item{pred}{An optional character string or vector of predator names. If not
 provided, the function will include all model predators in its output.}
@@ -16,20 +16,20 @@ provided, the function will include all model predators in its output.}
 provided, the function will include all model prey in its output.}
 }
 \value{
-A `data.frame` containing the columns: 
+A \code{data.frame} containing the columns:
 \itemize{
-  \item{\code{from}, prey name}, 
-  \item{\code{to} predator name},
-  \item{\code{QQ} base consumption rate of the predator/prey link},
-  \item{\code{VV} vulnerability parameter of the predator/prey link},
-  \item{\code{DD} handling time parameter of the predator/prey link}
+\item{\code{from}, prey name},
+\item{\code{to} predator name},
+\item{\code{QQ} base consumption rate of the predator/prey link},
+\item{\code{VV} vulnerability parameter of the predator/prey link},
+\item{\code{DD} handling time parameter of the predator/prey link}
 }
 }
 \description{
-Generates a data frame of predator-prey linkages and their 
-associated foraging parameters from an `Rpath` simulation scenario.
+Generates a data frame of predator-prey linkages and their
+associated foraging parameters from an \code{Rpath} simulation scenario.
 }
 \details{
-This function outputs a data frame of predator/prey link parameters contained 
+This function outputs a data frame of predator/prey link parameters contained
 in an Rsim scenario for a given set of predators and prey.
 }

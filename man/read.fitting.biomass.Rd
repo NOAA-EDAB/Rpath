@@ -7,22 +7,22 @@
 read.fitting.biomass(Rsim.scenario, biomass_data)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing simulation parameters and setup.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing simulation parameters and setup.}
 
-\item{biomass_data}{A `data.frame` containing biomass observation data.}
+\item{biomass_data}{A \code{data.frame} containing biomass observation data.}
 }
 \value{
-Modifies and returns a new Rsim scenario object, attaching the cleaned data frame to 
-  `Rsim.scenario$fitting$Biomass` with additional calculated columns (`obs`, `sd`, `initial_q`, `wt`).
+Modifies and returns a new Rsim scenario object, attaching the cleaned data frame to
+\code{Rsim.scenario$fitting$Biomass} with additional calculated columns (\code{obs}, \code{sd}, \code{initial_q}, \code{wt}).
 }
 \description{
-Reads, cleans, and formats biomass observation data to prepare it for model 
-fitting within an `Rsim` scenario object.
+Reads, cleans, and formats biomass observation data to prepare it for model
+fitting within an \code{Rsim} scenario object.
 }
 \details{
-Observation data must be provided in the `biomass_data` data frame.  `biomass_data` 
-must contain the following columns: `Group`, `Year`, `Value`, `Scale`, `Source`, 
-one of either `Stdev` or `CV` (or both), and optionally `Type`. If both `Stdev`
-and `CV` are provided, `Stdev` is used for each data point unless it is missing (NA)
-in which case `CV` is used.
+Observation data must be provided in the \code{biomass_data} data frame.  \code{biomass_data}
+must contain the following columns: \code{Group}, \code{Year}, \code{Value}, \code{Scale}, \code{Source},
+one of either \code{Stdev} or \code{CV} (or both), and optionally \code{Type}. If both \code{Stdev}
+and \code{CV} are provided, \code{Stdev} is used for each data point unless it is missing (NA)
+in which case \code{CV} is used.
 }

@@ -7,21 +7,21 @@
 rsim.fit.list.bio.bysurvey(Rsim.scenario)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rpath` simulation scene list object containing 
+\item{Rsim.scenario}{An \code{Rpath} simulation scene list object containing
 the fitting data setup.}
 }
 \value{
-A named list where each element name corresponds to a unique survey 
-  `Source`, and the contents are character vectors of the `Group` names 
-  associated with that source.
+A named list where each element name corresponds to a unique survey
+\code{Source}, and the contents are character vectors of the \code{Group} names
+associated with that source.
 }
 \description{
-Extracts and groups the unique species or functional groups associated with 
-each survey source in the biomass fitting data of an `Rsim` simulation scene.
+Extracts and groups the unique species or functional groups associated with
+each survey source in the biomass fitting data of an \code{Rsim} simulation scene.
 }
 \details{
-This helper function reads the `Source` and `Group` columns from the 
-`scene$fitting$Biomass` data frame. It iterates through every unique survey 
-source and compiles a list of all groups (species) that have observation 
+This helper function reads the \code{Source} and \code{Group} columns from the
+\code{scene$fitting$Biomass} data frame. It iterates through every unique survey
+source and compiles a list of all groups (species) that have observation
 data attributed to that specific source.
 }

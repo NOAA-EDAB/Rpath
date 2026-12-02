@@ -26,7 +26,7 @@ generation in log-space - 1. Scaled as Vvary, above (-inf,+inf), centered on
 }
 \value{
 Returns a \code{params} list object that can be substituted for the
- \code{params} list in an \code{rsim.scenario} object.
+\code{params} list in an \code{rsim.scenario} object.
 }
 \description{
 \code{rsim.sense()} draws a random Rsim parameter set from distributions
@@ -48,23 +48,23 @@ EBS_scene$params <- new_EBS_params
 }
 \references{
 Walters C, Christensen V, Pauly D (1997) Structuring dynamic
- models of exploited ecosystems from trophic mass-balance assessments. Rev
- Fish Biol Fish 7:139-172. doi:10.1023/a:1018479526149
+models of exploited ecosystems from trophic mass-balance assessments. Rev
+Fish Biol Fish 7:139-172. doi:10.1023/a:1018479526149
 
- Whitehouse GA, Aydin KY (2020) Assessing the sensitivity of three Alaska
- marine food webs to perturbations: an example of Ecosim simulations using
- Rpath. Ecol Model 429:16. doi:10.1016/j.ecolmodel.2020.109074
+Whitehouse GA, Aydin KY (2020) Assessing the sensitivity of three Alaska
+marine food webs to perturbations: an example of Ecosim simulations using
+Rpath. Ecol Model 429:16. doi:10.1016/j.ecolmodel.2020.109074
 }
 \seealso{
 \code{vignette("ecosense", package = "Rpath")} and Other Rpath
- functions: \code{\link{read.rpath.params}()},
- \code{\link{create.rpath.params}()}, \code{\link{check.rpath.params}()},
- \code{\link{rpath}()}, \code{\link{rsim.scenario}()},
- \code{\link{rsim.run}()}
+functions: \code{\link{read.rpath.params}()},
+\code{\link{create.rpath.params}()}, \code{\link{check.rpath.params}()},
+\code{\link{rpath}()}, \code{\link{rsim.scenario}()},
+\code{\link{rsim.run}()}
 }
 \concept{Rpath functions
 
- It has been tested to give the same results as Whitehouse and Aydin (2020)
- when supplied with a straight-from-ecopath rsim secnario. and the same
- random seed - though some minor bug corrections have been found in the
- previous version (previous version is rsim.sense.path)}
+It has been tested to give the same results as Whitehouse and Aydin (2020)
+when supplied with a straight-from-ecopath rsim secnario. and the same
+random seed - though some minor bug corrections have been found in the
+previous version (previous version is rsim.sense.path)}

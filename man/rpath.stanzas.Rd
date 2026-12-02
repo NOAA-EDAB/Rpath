@@ -9,11 +9,11 @@ rpath.stanzas(Rpath.params)
 \arguments{
 \item{Rpath.params}{R object containing the parameters needed to create a
 \code{Rpath} model.  This is generated either by the \code{\link{create.rpath.params}()}
- or \code{\link{read.rpath.params}()} functions.}
+or \code{\link{read.rpath.params}()} functions.}
 }
 \value{
 Calculates and adds biomass and consumption for trailing stanza groups.
- Also adds weight at age and number at age for multi-staza groups.
+Also adds weight at age and number at age for multi-staza groups.
 }
 \description{
 Uses the leading stanza to calculate the biomass and consumption of other stanzas

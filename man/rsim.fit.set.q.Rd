@@ -22,26 +22,28 @@ rsim.fit.set.q(
 
 \item{q}{An optional numeric value to directly set the catchability coefficient.}
 
-\item{years}{An optional numeric or character vector of years used to calculate `q` empirically.}
+\item{years}{An optional numeric or character vector of years used to calculate \code{q} empirically.}
 
-\item{type}{An optional character string to set the timeseries type (defaults to `"fixed"`).}
+\item{type}{An optional character string to set the timeseries type (defaults to \code{"fixed"}).}
 }
 \value{
-Modifies and returns the `Rsim.scenario` (scene) object with updated 
-  `initial_q` and `Type` columns in the `scene$fitting$Biomass` data frame.
+Modifies and returns the \code{Rsim.scenario} (scene) object with updated
+\code{initial_q} and \code{Type} columns in the \code{scene$fitting$Biomass} data frame.
 }
 \description{
-Updates the catchability coefficient (`initial_q`) and timeseries `Type` for 
-specific biomass observations within an `Rpath` simulation scene.
+Updates the catchability coefficient (\code{initial_q}) and timeseries \code{Type} for
+specific biomass observations within an \code{Rpath} simulation scene.
 }
 \details{
 This function operates in three distinct modes depending on the arguments provided:
-1. **Default Reset (`q` and `years` are `NULL`):** Resets `initial_q` to `1.0` 
-   and sets `Type` to `"index"`.
-2. **Direct Assignment (`q` is provided):** Assigns the provided numeric `q` 
-   to `initial_q` and assigns the specified `type` (which defaults to `"fixed"`).
-3. **Empirical Calculation (`years` is provided, `q` is `NULL`):** Calculates `q` 
-   by taking the mean observed biomass (`Value * Scale`) over the specified 
-   `years` and dividing it by the model's base reference biomass (`B_BaseRef`) 
-   for the specified `group`.
+\enumerate{
+\item \strong{Default Reset (\code{q} and \code{years} are \code{NULL}):} Resets \code{initial_q} to \code{1.0}
+and sets \code{Type} to \code{"index"}.
+\item \strong{Direct Assignment (\code{q} is provided):} Assigns the provided numeric \code{q}
+to \code{initial_q} and assigns the specified \code{type} (which defaults to \code{"fixed"}).
+\item \strong{Empirical Calculation (\code{years} is provided, \code{q} is \code{NULL}):} Calculates \code{q}
+by taking the mean observed biomass (\code{Value * Scale}) over the specified
+\code{years} and dividing it by the model's base reference biomass (\code{B_BaseRef})
+for the specified \code{group}.
+}
 }

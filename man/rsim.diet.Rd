@@ -15,7 +15,7 @@ rsim.diet(Rsim.output, group)
 a numeric matrix of annual (rows) consumption of each prey group (columns)
 }
 \description{
-Extracts a matrix of consumption (in model biomass units) of each prey over time 
+Extracts a matrix of consumption (in model biomass units) of each prey over time
 by a particular predator from the Rsim model output of \code{\link{rsim.run}()}.
 }
 \examples{

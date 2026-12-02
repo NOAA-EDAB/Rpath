@@ -14,15 +14,15 @@ rsim.fishing(params, years)
 \value{
 S3 object class \code{Rsim.fishing}, a list of 3 objects:
 \itemize{
- \item{\code{ForcedEffort}, numeric matrix of monthly (rows) effort multiplier by fleet (columns)}
- \item{\code{ForcedFRate}, numeric matrix of annual (rows) fishing mortality rate by biomass group (columns)}
- \item{\code{ForcedEffort}, numeric matrix of annual (rows) total catch removal by biomass group (columns)}
+\item{\code{ForcedEffort}, numeric matrix of monthly (rows) effort multiplier by fleet (columns)}
+\item{\code{ForcedFRate}, numeric matrix of annual (rows) fishing mortality rate by biomass group (columns)}
+\item{\code{ForcedEffort}, numeric matrix of annual (rows) total catch removal by biomass group (columns)}
 }
 }
 \description{
-Creates a matrix for forcing functions related to fishing: (\emph{ForcedEffort}, 
-\emph{ForcedFRate}, and \emph{ForcedCatch}). Default values are set to 1 for 
-\emph{ForcedEffort}, and to 0 \emph{ForcedFRate}, and \emph{ForcedCatch} for all 
+Creates a matrix for forcing functions related to fishing: (\emph{ForcedEffort},
+\emph{ForcedFRate}, and \emph{ForcedCatch}). Default values are set to 1 for
+\emph{ForcedEffort}, and to 0 \emph{ForcedFRate}, and \emph{ForcedCatch} for all
 timesteps and groups.
 }
 \examples{

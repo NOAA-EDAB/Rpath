@@ -10,15 +10,15 @@ fitting data.}
 rsim.plot.fitspecies(Rsim.scenario, Rsim.output, species)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
 
-\item{Rsim.output}{An `Rsim` simulation output object resulting from a fitted run.}
+\item{Rsim.output}{An \code{Rsim} simulation output object resulting from a fitted run.}
 
 \item{species}{A single character string representing the species name.}
 }
 \value{
 Invoked for its side effect of drawing a multi-panel plot to the active
-graphics device. Returns `NULL`.
+graphics device. Returns \code{NULL}.
 }
 \description{
 Plot Full Biomass and Catch Fits for a Single Species
@@ -29,7 +29,7 @@ fitting data.
 \details{
 This function aggregates the biomass and catch visualization into a single row
 of plots. It dynamically determines the number of biomass data sources for the
-specified species and configures the graphics layout (`par(mfrow)`) to fit all
+specified species and configures the graphics layout (\code{par(mfrow)}) to fit all
 biomass plots plus one additional panel for the catch plot. It calculates
 log-normal confidence intervals for observations and overlays base reference lines.
 }

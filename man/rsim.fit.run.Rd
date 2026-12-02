@@ -18,54 +18,56 @@ rsim.fit.run(
 )
 }
 \arguments{
-\item{values}{A numeric vector of parameter values or modifiers.  For 
-a parameter of vartype `"mzero"`, the unit of the value is a mortality
-rate.  Values for `"predvul"`, `"preyvul"`, and `"ppvul"` are log-scaled
+\item{values}{A numeric vector of parameter values or modifiers.  For
+a parameter of vartype \code{"mzero"}, the unit of the value is a mortality
+rate.  Values for \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are log-scaled
 vulnerabilities.}
 
-\item{species}{A character vector indicating the species/groups to modify 
-(or string representations of numeric link indices for `"ppvul"`).}
+\item{species}{A character vector indicating the species/groups to modify
+(or string representations of numeric link indices for \code{"ppvul"}).}
 
-\item{vartype}{A character vector indicating the types of parameters to modify. 
-Currently supported parmaters are `"mzero"`, `"predvul"`, `"preyvul"`, and 
-`"ppvul"`.}
+\item{vartype}{A character vector indicating the types of parameters to modify.
+Currently supported parmaters are \code{"mzero"}, \code{"predvul"}, \code{"preyvul"}, and
+\code{"ppvul"}.}
 
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
 
-\item{run_method}{Numerical integration method for rsim.run. Either \emph{'AB'} 
+\item{run_method}{Numerical integration method for rsim.run. Either \emph{'AB'}
 for Adams-Bashforth or \emph{'RK4'} for 4th order Runge-Kutta.}
 
 \item{run_years}{A numeric vector of years over which to run the simulation.}
 
-\item{verbose}{Logical; if `FALSE`, returns the NLL fit score. If `TRUE`, returns 
-the complete simulation run object. Defaults to `F`.}
+\item{verbose}{Logical; if \code{FALSE}, returns the NLL fit score. If \code{TRUE}, returns
+the complete simulation run object. Defaults to \code{F}.}
 
-\item{penalty_weight}{Numeric value to scale the L2 penalty term for parameter 
-regularization. Defaults to `0`.}
+\item{penalty_weight}{Numeric value to scale the L2 penalty term for parameter
+regularization. Defaults to \code{0}.}
 
-\item{nll_details}{Logical; if `TRUE` and `verbose = FALSE`, returns a list 
+\item{nll_details}{Logical; if \code{TRUE} and \code{verbose = FALSE}, returns a list
 breaking down the total NLL into base error and penalty components.}
 
 \item{...}{Additional arguments (currently swallowed and unused by the function).}
 }
 \value{
-* If `verbose = TRUE`: Returns an `Rsim` simulation run output object.
-* If `verbose = FALSE` and `nll_details = FALSE`: Returns a single numeric value 
-  representing the total penalized negative log-likelihood.
-* If `verbose = FALSE` and `nll_details = TRUE`: Returns a named list containing 
-  `total_nll`, `base_error`, and `penalty_term`.
+\itemize{
+\item If \code{verbose = TRUE}: Returns an \code{Rsim} simulation run output object.
+\item If \code{verbose = FALSE} and \code{nll_details = FALSE}: Returns a single numeric value
+representing the total penalized negative log-likelihood.
+\item If \code{verbose = FALSE} and \code{nll_details = TRUE}: Returns a named list containing
+\code{total_nll}, \code{base_error}, and \code{penalty_term}.
+}
 }
 \description{
-Applies parameter modifications to an `Rpath` scene, runs the simulation, and 
-either returns the full simulation output or evaluates the fit against 
+Applies parameter modifications to an \code{Rpath} scene, runs the simulation, and
+either returns the full simulation output or evaluates the fit against
 observation data using a penalized negative log-likelihood.
 }
 \details{
 This function translates the defined fitting variables into the appropriate
 variables of an Rsim.scenario object and runs an rsim simulation with the
-resulting scenario. Applying an `"mzero"`
+resulting scenario. Applying an \code{"mzero"}
 parameter to a species replaces the Rsim.scenario$params$MzeroMort paramter
-for that species. `"predvul"`, `"preyvul"`, and `"ppvul"` are applied using
+for that species. \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are applied using
 the formula for each predator/prey link \code{Rsim.scenario$params$VV(predator, prey) =   
 (1 + exp(log(Rsim.scenario$params$VV(predator, prey)-1) + preddiff + preydiff + ppdiff))}
 }

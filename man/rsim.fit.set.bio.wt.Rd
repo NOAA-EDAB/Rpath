@@ -16,17 +16,17 @@ rsim.fit.set.bio.wt(Rsim.scenario, group, source, wt)
 \item{wt}{A numeric value to assign as the new weight.}
 }
 \value{
-Modifies and returns the `Rsim.scenario`object with the 
-  updated weights applied to `Rsim.scenario$fitting$Biomass`.
+Modifies and returns the \code{Rsim.scenario}object with the
+updated weights applied to \code{Rsim.scenario$fitting$Biomass}.
 }
 \description{
-Updates the statistical weighting (`wt`) for specific biomass observation timeseries 
-prior to running a model fit in an `Rsim` simulation scene. Matches are based 
+Updates the statistical weighting (\code{wt}) for specific biomass observation timeseries
+prior to running a model fit in an \code{Rsim} simulation scene. Matches are based
 on both the functional group and the survey source.
 }
 \details{
-This function locates all observation rows in the `Rsim.scenario$fitting$Biomass` data 
-frame that match BOTH the specified `group` and `source` names. It replaces 
-their `"wt"` column with the provided `wt` value. If the specific combination 
+This function locates all observation rows in the \code{Rsim.scenario$fitting$Biomass} data
+frame that match BOTH the specified \code{group} and \code{source} names. It replaces
+their \code{"wt"} column with the provided \code{wt} value. If the specific combination
 is not found in the biomass data, it issues a warning and returns the scene unmodified.
 }

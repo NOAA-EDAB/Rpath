@@ -7,18 +7,18 @@
 rsim.plot.fit(Rsim.scenario, Rsim.output, species.list, scene.name = NULL)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
 
-\item{Rsim.output}{An `Rsim` simulation output object resulting from a fitted run.}
+\item{Rsim.output}{An \code{Rsim} simulation output object resulting from a fitted run.}
 
 \item{species.list}{A character vector of species names to include in the plots.}
 
 \item{scene.name}{An optional character string used to label the main title
-of the plots. Defaults to `NULL` (resulting in a blank space).}
+of the plots. Defaults to \code{NULL} (resulting in a blank space).}
 }
 \value{
 Invoked for its side effect of drawing plots to external graphics devices.
-  Returns `NULL`.
+Returns \code{NULL}.
 }
 \description{
 Generates multi-panel diagnostic plots comparing simulation run outputs against

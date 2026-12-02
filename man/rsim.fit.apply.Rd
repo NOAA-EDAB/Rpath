@@ -3,46 +3,48 @@
 \name{rsim.fit.apply}
 \alias{rsim.fit.apply}
 \title{Apply Fitted Parameters to Rpath Simulation Scene
-Helper function that maps a vector of optimized parameter modifications 
-back into the `Rpath` simulation parameters object (`scene.params`).  Since
+Helper function that maps a vector of optimized parameter modifications
+back into the \code{Rpath} simulation parameters object (\code{scene.params}).  Since
 this returns a scenario params object instead of a full scenario, it is
 primarily intended for internal use.}
 \usage{
 rsim.fit.apply(values, species, vartype, scene.params)
 }
 \arguments{
-\item{values}{A numeric vector of parameter values or modifiers.  For 
-a parameter of vartype `"mzero"`, the unit of the value is a mortality
-rate.  Values for `"predvul"`, `"preyvul"`, and `"ppvul"` are log-scaled
+\item{values}{A numeric vector of parameter values or modifiers.  For
+a parameter of vartype \code{"mzero"}, the unit of the value is a mortality
+rate.  Values for \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are log-scaled
 vulnerabilities.}
 
-\item{species}{A character vector indicating the species/groups to modify 
-(or string representations of numeric link indices for `"ppvul"`).}
+\item{species}{A character vector indicating the species/groups to modify
+(or string representations of numeric link indices for \code{"ppvul"}).}
 
-\item{vartype}{A character vector indicating the types of parameters to modify. 
-Currently supported parmaters are `"mzero"`, `"predvul"`, `"preyvul"`, and 
-`"ppvul"`.}
+\item{vartype}{A character vector indicating the types of parameters to modify.
+Currently supported parmaters are \code{"mzero"}, \code{"predvul"}, \code{"preyvul"}, and
+\code{"ppvul"}.}
 
-\item{scene.params}{An `Rpath` simulation parameters list (usually `scene$params`).}
+\item{scene.params}{An \code{Rpath} simulation parameters list (usually \code{scene$params}).}
 }
 \value{
-Modifies and returns the `scene.params` object with updated `MzeroMort` 
-  and `VV` matrices.
+Modifies and returns the \code{scene.params} object with updated \code{MzeroMort}
+and \code{VV} matrices.
 }
 \description{
 Apply Fitted Parameters to Rpath Simulation Scene
-Helper function that maps a vector of optimized parameter modifications 
-back into the `Rpath` simulation parameters object (`scene.params`).  Since
+Helper function that maps a vector of optimized parameter modifications
+back into the \code{Rpath} simulation parameters object (\code{scene.params}).  Since
 this returns a scenario params object instead of a full scenario, it is
 primarily intended for internal use.
 }
 \details{
-This function processes a vector of parameter modifications (`values`) based 
-on their assigned `vartype`. It handles four parameter types:
-* `"mzero"`: Modifies non-predation mortality directly.
-* `"predvul"`: Modifies vulnerability from the predator's perspective.
-* `"preyvul"`: Modifies vulnerability from the prey's perspective.
-* `"ppvul"`: Modifies vulnerability for a single, specific predator-prey link.
-For vulnerabilities, the modifications are applied to the base vulnerability (`VV`) 
-using a logarithmic transformation: `VV_new = 1 + exp(log(VV_base - 1) + modifications)`.
+This function processes a vector of parameter modifications (\code{values}) based
+on their assigned \code{vartype}. It handles four parameter types:
+\itemize{
+\item \code{"mzero"}: Modifies non-predation mortality directly.
+\item \code{"predvul"}: Modifies vulnerability from the predator's perspective.
+\item \code{"preyvul"}: Modifies vulnerability from the prey's perspective.
+\item \code{"ppvul"}: Modifies vulnerability for a single, specific predator-prey link.
+For vulnerabilities, the modifications are applied to the base vulnerability (\code{VV})
+using a logarithmic transformation: \code{VV_new = 1 + exp(log(VV_base - 1) + modifications)}.
+}
 }

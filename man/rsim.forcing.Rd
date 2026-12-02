@@ -14,13 +14,13 @@ rsim.forcing(params, years)
 \value{
 S3 object class \code{Rsim.forcing}, a list of 7 objects:
 \itemize{
- \item{\code{ForcedPrey}, numeric matrix of monthly (rows) prey forcing by biomass group (columns)}
- \item{\code{ForcedMort}, numeric matrix of monthly (rows) mortality multiplier by biomass group (columns)}
- \item{\code{ForcedRecs}, numeric matrix of monthly (rows) recruitment multiplier by biomass group (columns)}
- \item{\code{ForcedSearch}, numeric matrix of monthly (rows) search rate multiplier by biomass group (columns)}
- \item{\code{ForcedActresp}, numeric matrix of monthly (rows) active respiration multiplier by biomass group (columns)}
- \item{\code{ForcedMigrate}, numeric matrix of monthly (rows) migration forcing by biomass group (columns)}
- \item{\code{ForcedBio}, numeric matrix of monthly (rows) biomass multiplier by biomass group (columns)}
+\item{\code{ForcedPrey}, numeric matrix of monthly (rows) prey forcing by biomass group (columns)}
+\item{\code{ForcedMort}, numeric matrix of monthly (rows) mortality multiplier by biomass group (columns)}
+\item{\code{ForcedRecs}, numeric matrix of monthly (rows) recruitment multiplier by biomass group (columns)}
+\item{\code{ForcedSearch}, numeric matrix of monthly (rows) search rate multiplier by biomass group (columns)}
+\item{\code{ForcedActresp}, numeric matrix of monthly (rows) active respiration multiplier by biomass group (columns)}
+\item{\code{ForcedMigrate}, numeric matrix of monthly (rows) migration forcing by biomass group (columns)}
+\item{\code{ForcedBio}, numeric matrix of monthly (rows) biomass multiplier by biomass group (columns)}
 }
 }
 \description{
