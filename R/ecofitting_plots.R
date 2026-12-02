@@ -2,23 +2,33 @@
 #' Plot Biomass and Catch Fitting Results
 #'
 #' Generates multi-panel diagnostic plots comparing simulation run outputs against
-#' observed biomass and catch data across a specified list of species.
+#' observed biomass and catch data across a specified list of groups.
 #'
 #' @details
-#' This function opens two separate graphic windows. The first displays biomass
-#' fits, iterating through all available data sources for each specified species.
-#' The second window displays catch fits. Both plots include an overarching title
-#' that dynamically calculates and reports the negative log-likelihood (NLL) of
-#' the fit.
-#' 
-#' @param Rsim.scenario An `Rsim` scenario object containing the fitting data.
-#' @param Rsim.output An `Rsim` simulation output object resulting from a fitted run.
-#' @param species.list A character vector of species names to include in the plots.
-#' @param scene.name An optional character string used to label the main title
-#'   of the plots. Defaults to `NULL` (resulting in a blank space).
+#' This function opens two new graphics devices (outside the RStudio plot pane).
+#' The first displays biomass fits, with one panel for each data source of each
+#' group. The second displays catch fits, with one panel per group. Both include
+#' an overall title reporting the total negative log-likelihood (NLL) of the fit.
 #'
-#' @return Invoked for its side effect of drawing plots to external graphics devices.
-#'   Returns `NULL`.
+#' In each panel, the line is the model estimate, points and bars are the
+#' observations (scaled by the survey q for biomass) with approximate 95
+#' percent log-normal confidence intervals, and the dotted red line is the
+#' base (Ecopath) biomass or catch.
+#'
+#' Groups in `species.list` that are not in the model are skipped with a warning.
+#'
+#' @param Rsim.scenario An `Rsim.scenario` object with fitting data added by
+#'   \code{\link{read.fitting.biomass}()} and/or \code{\link{read.fitting.catch}()}.
+#' @param Rsim.output An `Rsim.output` object from \code{\link{rsim.run}()} or
+#'   \code{\link{rsim.fit.run}()} with `verbose = TRUE`.
+#' @param species.list A character vector of group names to include in the plots.
+#' @param scene.name An optional character string used to label the main title
+#'   of the plots. Defaults to `NULL` (no label).
+#'
+#' @return Called for its side effect of drawing plots to new graphics devices.
+#'   Returns `NULL` invisibly.
+#'
+#' @family Fitting functions
 #'
 #'@export
 rsim.plot.fit <- function(Rsim.scenario, Rsim.output, species.list, scene.name = NULL) {
@@ -78,8 +88,8 @@ rsim.plot.fit <- function(Rsim.scenario, Rsim.output, species.list, scene.name =
   get_par_settings <- function() {
     pin <- graphics::par("pin") 
     dyn_cex <- max(0.75, min(0.95, min(pin) * 0.2 + 0.6))
-      list(dyn_cex = dyn_cex, mar_vals = c(2.8, 1.5, 1, 0.5),
-           axis1_mgp = c(3, 0.3, 0), axis2_mgp = c(3, 0.2, 0))
+    list(dyn_cex = dyn_cex, mar_vals = c(2.8, 1.5, 1, 0.5),
+         axis1_mgp = c(3, 0.3, 0), axis2_mgp = c(3, 0.2, 0))
   }
   
   oldpar <- graphics::par(no.readonly = TRUE)
@@ -90,7 +100,7 @@ rsim.plot.fit <- function(Rsim.scenario, Rsim.output, species.list, scene.name =
   grDevices::dev.new(noRStudioGD=TRUE)
   graphics::par(mfrow = c(nr_bio, nc_bio), 
                 oma = c(0, 0, 3, 0)) #oma= outside of margin area
-
+  
   
   for(sp in species.list) {
     sources <- obs_sources[obs_species == sp & !is.na(obs_sources)]
@@ -131,13 +141,13 @@ rsim.plot.fit <- function(Rsim.scenario, Rsim.output, species.list, scene.name =
       graphics::axis(1, mgp = p_set$axis1_mgp, tck = -0.04, cex.axis = p_set$dyn_cex)
       graphics::axis(2, mgp = p_set$axis2_mgp, tck = -0.04, cex.axis = p_set$dyn_cex)
       
-     
-        graphics::mtext(sp, side = 1, cex = p_set$dyn_cex*0.8, line = 1.0, adj = 0) 
-        graphics::mtext(datasource, side = 1, cex = p_set$dyn_cex*0.8, line = 1.8, adj = 0) 
-        if (nrow(qdat) > 0) {
-          graphics::mtext(sprintf("nll:%.3g  q:%.3g (%s)", tot, unique(sq)[1], unique(qdat$Type)[1]),
-                          side = 1, line = 2.6, cex = p_set$dyn_cex*0.8, adj = 0)
-        }
+      
+      graphics::mtext(sp, side = 1, cex = p_set$dyn_cex*0.8, line = 1.0, adj = 0) 
+      graphics::mtext(datasource, side = 1, cex = p_set$dyn_cex*0.8, line = 1.8, adj = 0) 
+      if (nrow(qdat) > 0) {
+        graphics::mtext(sprintf("nll:%.3g  q:%.3g (%s)", tot, unique(sq)[1], unique(qdat$Type)[1]),
+                        side = 1, line = 2.6, cex = p_set$dyn_cex*0.8, adj = 0)
+      }
       
       sp_index <- which(Rsim.scenario$params$spname == sp)
       if (length(sp_index) > 0 && !is.na(Rsim.scenario$params$B_BaseRef[sp_index])) {
@@ -201,26 +211,34 @@ rsim.plot.fit <- function(Rsim.scenario, Rsim.output, species.list, scene.name =
   
   graphics::mtext(paste("Catch fitting results for:", display_name, paste(", nll:", nll_val)),
                   outer = TRUE, side = 3, line = 1, cex = 1.5, font = 1)
-  }
+}
 
 #################################################################################
 #' Plot Full Biomass and Catch Fits for a Single Species
+#'
 #' Generates a multi-panel figure displaying the simulation fits for a single
-#' species across all available biomass observation sources, alongside its catch
+#' group across all available biomass observation sources, alongside its catch
 #' fitting data.
 #'
 #' @details
-#' This function aggregates the biomass and catch visualization into a single row
-#' of plots. It dynamically determines the number of biomass data sources for the
-#' specified species and configures the graphics layout (`par(mfrow)`) to fit all
-#' biomass plots plus one additional panel for the catch plot. It calculates
-#' log-normal confidence intervals for observations and overlays base reference lines.
+#' This function opens a new graphics device (outside the RStudio plot pane) and
+#' draws a single row of plots: one panel for each biomass data source for the
+#' group, plus one panel for catch. If the group has no catch data, the catch
+#' panel is labeled "No Data".
 #'
-#' @inheritParams rsim.plot.fit 
-#' @param species A single character string representing the species name.
+#' Panels are drawn as in \code{\link{rsim.plot.fit}()}: the line is the model
+#' estimate, points and bars are the observations with approximate 95 percent
+#' log-normal confidence intervals, and the dotted red line is the base
+#' (Ecopath) biomass or catch.
 #'
-#' @return Invoked for its side effect of drawing a multi-panel plot to the active
-#' graphics device. Returns `NULL`.
+#' @inheritParams rsim.plot.fit
+#' @param species A single character string giving the group name. If more than
+#'   one is supplied, only the first is used, with a warning.
+#'
+#' @return Called for its side effect of drawing a multi-panel plot to a new
+#'   graphics device. Returns `NULL` invisibly.
+#'
+#' @family Fitting functions
 #'
 #' @export
 rsim.plot.fitspecies <- function(Rsim.scenario, Rsim.output, species) {
@@ -334,4 +352,3 @@ rsim.plot.fitspecies <- function(Rsim.scenario, Rsim.output, species) {
     }
   }
 }
-
