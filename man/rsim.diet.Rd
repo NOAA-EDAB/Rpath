@@ -7,12 +7,13 @@
 rsim.diet(Rsim.output, group)
 }
 \arguments{
-\item{Rsim.output}{R object containing the output from \code{rsim.run}.}
+\item{Rsim.output}{R object containing the output from \code{\link{rsim.run}()}.}
 
-\item{group}{Predator group from the \code{Rpath} model that is of interest}
+\item{group}{Name of the predator group of interest.}
 }
 \value{
-a numeric matrix of annual (rows) consumption of each prey group (columns)
+A numeric matrix of annual (rows) consumption by \code{group} of each
+of its prey groups (columns).
 }
 \description{
 Extracts a matrix of consumption (in model biomass units) of each prey over time
@@ -25,7 +26,25 @@ Rpath <- rpath(AB.params)
 Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
 # Run the Rsim simulation
 Rsim.output <- rsim.run(Rsim.scenario, method = "RK4", years = 1:50)
-# Extract a preadator's consumption of each prey over the model run
+# Extract a predator's consumption of each prey over the model run
 Rsim.diet.whales <- rsim.diet(Rsim.output, group = "whales")
 
 }
+\seealso{
+Other Rsim functions:
+\code{\link[=extract.node]{extract.node()}},
+\code{\link[=rsim.deriv]{rsim.deriv()}},
+\code{\link[=rsim.fishing]{rsim.fishing()}},
+\code{\link[=rsim.forcing]{rsim.forcing()}},
+\code{\link[=rsim.mort]{rsim.mort()}},
+\code{\link[=rsim.params]{rsim.params()}},
+\code{\link[=rsim.plot]{rsim.plot()}},
+\code{\link[=rsim.run]{rsim.run()}},
+\code{\link[=rsim.scenario]{rsim.scenario()}},
+\code{\link[=rsim.sense]{rsim.sense()}},
+\code{\link[=rsim.stanzas]{rsim.stanzas()}},
+\code{\link[=rsim.state]{rsim.state()}},
+\code{\link[=rsim.step]{rsim.step()}},
+\code{\link[=write.Rsim]{write.Rsim()}}
+}
+\concept{Rsim functions}

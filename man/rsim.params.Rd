@@ -28,53 +28,56 @@ rsim.params(
 
 \item{handleselfwt}{Value of 1 indicates all prey overlap in the arena and contribute to saturation while 0 treats prey individually.}
 
-\item{steps_yr}{Number of time steps per year; default = 12.}
+\item{steps_yr}{Number of time steps per year; default = 12. Used with
+\code{steps_m} to set the \code{NoIntegrate} threshold.}
 
 \item{steps_m}{Number of time steps per month; default = 1.}
 }
 \value{
-Returns an object of class \code{Rsim.params}, a list of 39 objects that is passed to the \code{rsim.run}
-function via the \code{rsim.scenario} function.
+Returns an object of class \code{Rsim.params}, a list of 39 objects that is passed to the
+\code{\link{rsim.run}()} function via the \code{\link{rsim.scenario}()} function.
+Group vectors have length \code{NUM_GROUPS}+1, begin with "Outside" (group 0),
+and are named by group. Link vectors have a leading 0 entry for C++ indexing.
 \itemize{
-\item{\code{NUM_GROUPS}, number of total model groups}
-\item{\code{NUM_LIVING}, number of living model groups}
-\item{\code{NUM_DEAD}, number of detritus model groups}
-\item{\code{NUM_GEARS}, number of fishery model groups}
-\item{\code{NUM_BIO}, number of living + detritus model groups}
-\item{\code{spname}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing names of all model groups}
-\item{\code{spnum}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" numbered 0, containing numbers of all model groups}
-\item{\code{B_BaseRef}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing Rpath base biomass of all model groups}
-\item{\code{MzeroMort}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing unaccounted mortality, calculated as PB * (1.0 - EE), of all model groups}
-\item{\code{UnassimRespFrac}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing the proportion of consumption that goes to detritus of all model groups}
-\item{\code{ActiveRespFrac}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing the proportion of consumption that is "lost to heat" for all model groups}
-\item{\code{FtimeAdj}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing rate of change of feeding time, currently set to 0 for all model groups}
-\item{\code{FtimeQBOpt}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing base QB for all consumer model groups, or base PB for primary producers}
-\item{\code{PBopt}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing base PB for all model groups}
-\item{\code{NoIntegrate}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing flag set to 0 for high turnover model groups and set to \code{spnum} for all others}
-\item{\code{Handleself}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing flag for handling time influence, set for all model groups with function argument \code{handleselfwt}, default 0 for individual prey handling time}
-\item{\code{Scrambleself}, named \code{NUM_GROUPS}+1 length character vector beginning with "Outside" containing flag for predator density influence, set for all model groups with function argument \code{scrambleselfwt}, default 0 for individual predator density dependent predation}
-\item{\code{PreyFrom}, numeric vector length \code{NumPredPreyLinks}+1, spnum of prey for each predator prey interaction pair in the model}
-\item{\code{PreyTo}, numeric vector length \code{NumPredPreyLinks}+1, spnum of predator for each predator prey interaction pair in the model}
-\item{\code{QQ}, numeric vector length \code{NumPredPreyLinks}+1, base consumption rate for each predator prey interaction pair in the model}
-\item{\code{DD}, numeric vector length \code{NumPredPreyLinks}+1, handling time effect on functional response for each predator prey pair, set for all model groups with function argument \code{mhandle}, default = 1000}
-\item{\code{VV}, numeric vector length \code{NumPredPreyLinks}+1, vulnerability effect on functional response for each predator prey pair, set for all model groups with function argument \code{mscramble}, default = 2}
-\item{\code{HandleSwitch}, numeric vector length \code{NumPredPreyLinks}+1, prey density dependence effect on functional response for each predator prey pair, set for all model groups with function argument \code{preyswitch}, default = 1}
-\item{\code{PredPreyWeight}, numeric vector length \code{NumPredPreyLinks}+1, relative weight of individual predator to total predators for each predator prey pair, used if \code{scrambleselfwt}>0}
-\item{\code{PreyPreyWeight}, numeric vector length \code{NumPredPreyLinks}+1, relative weight of individual prey to total prey for each predator prey pair, used if \code{handleselfwt}>0}
-\item{\code{NumPredPreyLinks}, number of predator to prey linkages over all groups in the model}
-\item{\code{FishFrom}, numeric vector length \code{NumFishingLinks}+1, spnum of landing and discard for each fishery interaction in the model}
-\item{\code{FishThrough}, numeric vector length \code{NumFishingLinks}+1, spnum of gear type for each fishery interaction in the model}
-\item{\code{FishQ}, numeric vector length \code{NumFishingLinks}+1, landings or discards relative to base fished group biomass for each fishery interaction in the model}
-\item{\code{FishTo}, numeric vector length \code{NumFishingLinks}+1, spnum of sink for each fishery interaction in the model ("Outside" for landings or detritus group for discards)}
-\item{\code{NumFishingLinks}, number of model group landings and discards to fishery links over all groups in the model}
-\item{\code{DetFrac}, numeric vector length \code{NumDetLinks}+1, fraction of detritus going to DetTo for each living and detritus group in the model}
-\item{\code{DetFrom}, numeric vector length \code{NumDetLinks}+1, spnum flowing to detritus for each living and detritus group in the model}
-\item{\code{DetTo}, numeric vector length \code{NumDetLinks}+1, spnum of detritus sink for each living and detritus group in the model}
-\item{\code{NumDetLinks}, number of model group links to detritus over all groups in the model}
-\item{\code{BURN_YEARS}, number of model run burn-in (spin up) years, default value -1}
-\item{\code{COUPLED}, number to control species interactions, value of 0 allows density dependent non-interacting species, default value 1}
-\item{\code{RK4_STEPS}, number of RK4 integration steps per month, default value 4}
-\item{\code{SENSE_LIMIT}, numeric vector of multipliers on biomass determining acceptable range for continuing a model run within \code{BURN_YEARS} }
+\item \code{NUM_GROUPS}: number of total model groups
+\item \code{NUM_LIVING}: number of living model groups
+\item \code{NUM_DEAD}: number of detritus model groups
+\item \code{NUM_GEARS}: number of fishery model groups
+\item \code{NUM_BIO}: number of living + detritus model groups
+\item \code{spname}: character group vector of the names of all model groups
+\item \code{spnum}: numeric group vector of the numbers of all model groups, starting at 0 for "Outside"
+\item \code{B_BaseRef}: numeric group vector of Rpath base biomass
+\item \code{MzeroMort}: numeric group vector of unaccounted mortality, calculated as PB * (1.0 - EE)
+\item \code{UnassimRespFrac}: numeric group vector of the proportion of consumption that goes to detritus
+\item \code{ActiveRespFrac}: numeric group vector of the proportion of consumption that is "lost to heat"
+\item \code{FtimeAdj}: numeric group vector of the rate of change of feeding time, currently set to 0 for all groups
+\item \code{FtimeQBOpt}: numeric group vector of base QB for consumers, or base PB for primary producers
+\item \code{PBopt}: numeric group vector of base PB
+\item \code{NoIntegrate}: numeric group vector of flags; 0 for high turnover groups and \code{spnum} for all others (set negative for stanza groups by \code{\link{rsim.scenario}()})
+\item \code{HandleSelf}: numeric group vector of the handling time influence, set to \code{handleselfwt} for all groups (default 0 for individual prey handling time)
+\item \code{ScrambleSelf}: numeric group vector of the predator density influence, set to \code{scrambleselfwt} for all groups (default 0 for individual predator density dependent predation)
+\item \code{PreyFrom}: numeric link vector (length \code{NumPredPreyLinks}+1) of the spnum of the prey for each predator prey link
+\item \code{PreyTo}: numeric link vector of the spnum of the predator for each predator prey link
+\item \code{QQ}: numeric link vector of the base consumption rate for each predator prey link
+\item \code{DD}: numeric link vector of the handling time effect on the functional response, set to \code{mhandle} (default 1000)
+\item \code{VV}: numeric link vector of the vulnerability effect on the functional response, set to \code{mscramble} (default 2)
+\item \code{HandleSwitch}: numeric link vector of the prey density dependence effect on the functional response, set to \code{preyswitch} (default 1)
+\item \code{PredPredWeight}: numeric link vector of the relative weight of the individual predator to total predators, used if \code{scrambleselfwt} > 0
+\item \code{PreyPreyWeight}: numeric link vector of the relative weight of the individual prey to total prey, used if \code{handleselfwt} > 0
+\item \code{NumPredPreyLinks}: number of predator prey links in the model
+\item \code{FishFrom}: numeric link vector (length \code{NumFishingLinks}+1) of the spnum of the fished group for each landing and discard link
+\item \code{FishThrough}: numeric link vector of the spnum of the gear for each fishing link
+\item \code{FishQ}: numeric link vector of landings or discards relative to the base biomass of the fished group
+\item \code{FishTo}: numeric link vector of the spnum of the sink for each fishing link (0, "Outside", for landings; a detritus group for discards)
+\item \code{NumFishingLinks}: number of landing and discard links in the model
+\item \code{DetFrac}: numeric link vector (length \code{NumDetLinks}+1) of the fraction of detritus going to \code{DetTo}
+\item \code{DetFrom}: numeric link vector of the spnum of the group flowing to detritus
+\item \code{DetTo}: numeric link vector of the spnum of the detritus sink (0 for flows leaving the system)
+\item \code{NumDetLinks}: number of detrital links in the model
+\item \code{BURN_YEARS}: number of model run burn-in (spin up) years, default value -1
+\item \code{COUPLED}: number to control species interactions, value of 0 allows density dependent non-interacting species, default value 1
+\item \code{RK4_STEPS}: number of RK4 integration steps per month, default value 4
+\item \code{SENSE_LIMIT}: numeric vector of multipliers on biomass determining the acceptable range for continuing a model run within \code{BURN_YEARS}
 }
 }
 \description{
@@ -90,10 +93,17 @@ Rsim.params <- rsim.params(Rpath)
 \seealso{
 Other Rsim functions:
 \code{\link[=extract.node]{extract.node()}},
+\code{\link[=rsim.deriv]{rsim.deriv()}},
+\code{\link[=rsim.diet]{rsim.diet()}},
+\code{\link[=rsim.fishing]{rsim.fishing()}},
+\code{\link[=rsim.forcing]{rsim.forcing()}},
+\code{\link[=rsim.mort]{rsim.mort()}},
 \code{\link[=rsim.plot]{rsim.plot()}},
 \code{\link[=rsim.run]{rsim.run()}},
 \code{\link[=rsim.scenario]{rsim.scenario()}},
 \code{\link[=rsim.sense]{rsim.sense()}},
+\code{\link[=rsim.stanzas]{rsim.stanzas()}},
+\code{\link[=rsim.state]{rsim.state()}},
 \code{\link[=rsim.step]{rsim.step()}},
 \code{\link[=write.Rsim]{write.Rsim()}}
 }

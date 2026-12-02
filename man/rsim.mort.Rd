@@ -7,12 +7,13 @@
 rsim.mort(Rsim.output, group)
 }
 \arguments{
-\item{Rsim.output}{R object containing the output from \code{rsim.run}.}
+\item{Rsim.output}{R object containing the output from \code{\link{rsim.run}()}.}
 
-\item{group}{Predator group from the \code{Rpath} model that is of interest}
+\item{group}{Name of the prey group of interest.}
 }
 \value{
-a numeric matrix of annual (rows) biomass removed by each predator group (columns)
+A numeric matrix of annual (rows) biomass of \code{group} removed by
+each of its predator groups (columns).
 }
 \description{
 Extracts a matrix of biomass removed (in model biomass units) for a particular
@@ -29,3 +30,21 @@ Rsim.output <- rsim.run(Rsim.scenario, method = "RK4", years = 1:50)
 Rsim.mort.anchovy <- rsim.mort(Rsim.output, group = "anchovy")
 
 }
+\seealso{
+Other Rsim functions:
+\code{\link[=extract.node]{extract.node()}},
+\code{\link[=rsim.deriv]{rsim.deriv()}},
+\code{\link[=rsim.diet]{rsim.diet()}},
+\code{\link[=rsim.fishing]{rsim.fishing()}},
+\code{\link[=rsim.forcing]{rsim.forcing()}},
+\code{\link[=rsim.params]{rsim.params()}},
+\code{\link[=rsim.plot]{rsim.plot()}},
+\code{\link[=rsim.run]{rsim.run()}},
+\code{\link[=rsim.scenario]{rsim.scenario()}},
+\code{\link[=rsim.sense]{rsim.sense()}},
+\code{\link[=rsim.stanzas]{rsim.stanzas()}},
+\code{\link[=rsim.state]{rsim.state()}},
+\code{\link[=rsim.step]{rsim.step()}},
+\code{\link[=write.Rsim]{write.Rsim()}}
+}
+\concept{Rsim functions}
