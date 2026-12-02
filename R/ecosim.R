@@ -783,8 +783,7 @@ rsim.params <- function(Rpath, mscramble = 2, mhandle = 1000, preyswitch = 1,
 #'  \item{\code{baseWageS}, numeric matrix with rows of monthly weight relative to weight at infinity (Winf) calculated in \code{rpath.stanzas} with \code{Nsplit}+1 species columns}
 #'  \item{\code{baseNageS}, numeric matrix with rows of monthly numbers surviving, calculated in \code{rpath.stanzas} with \code{Nsplit}+1 species columns}
 #'  \item{\code{baseQageS}, numeric matrix with rows of monthly consumption, calculated as WageS^VBGFd in \code{rpath.stanzas} with \code{Nsplit}+1 species columns}
-#'  \item{\code{Wmat}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by weight at 50\% maturity relative to Winf for each model group with stanzas}
-#'  \item{\code{RecPower}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by recruitment power parameter for each model group with stanzas}
+#'  \item{\code{Wmat}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by weight at 50 percent maturity relative to Winf for each model group with stanzas}#'  \item{\code{RecPower}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by recruitment power parameter for each model group with stanzas}
 #'  \item{\code{recruits}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by recruits per spawner entered as input to \code{rpath.stanzas}}
 #'  \item{\code{VBGFd}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by von Bertalanffy d (default = 2/3) for each model group with stanzas}
 #'  \item{\code{RzeroS}, numeric vector length \code{Nsplit}+1, leading 0 for indexing followed by recruits per spawner entered as input to \code{rpath.stanzas}}
