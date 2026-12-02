@@ -2,7 +2,7 @@
 % Please edit documentation in R/ecofitting.R
 \name{rsim.fit.run}
 \alias{rsim.fit.run}
-\title{Run Fitted Rpath Simulation and Evaluate Objective Function}
+\title{Run Fitted Rsim Simulation and Evaluate Objective Function}
 \usage{
 rsim.fit.run(
   values,
@@ -18,27 +18,30 @@ rsim.fit.run(
 )
 }
 \arguments{
-\item{values}{A numeric vector of parameter values or modifiers.  For
+\item{values}{A numeric vector of parameter values or modifiers. For
 a parameter of vartype \code{"mzero"}, the unit of the value is a mortality
-rate.  Values for \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are log-scaled
+rate. Values for \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are log-scaled
 vulnerabilities.}
 
-\item{species}{A character vector indicating the species/groups to modify
-(or string representations of numeric link indices for \code{"ppvul"}).}
+\item{species}{A character vector of the groups to modify, the same length
+as \code{values}. For \code{"ppvul"}, use the link index from
+\code{\link{get.pp.link}()} as a character string.}
 
-\item{vartype}{A character vector indicating the types of parameters to modify.
-Currently supported parmaters are \code{"mzero"}, \code{"predvul"}, \code{"preyvul"}, and
-\code{"ppvul"}.}
+\item{vartype}{A character vector of the parameter type for each element of
+\code{values}. Currently supported parameters are \code{"mzero"}, \code{"predvul"},
+\code{"preyvul"}, and \code{"ppvul"}.}
 
-\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with fitting data added by
+\code{\link{read.fitting.biomass}()} and \code{\link{read.fitting.catch}()}.}
 
-\item{run_method}{Numerical integration method for rsim.run. Either \emph{'AB'}
-for Adams-Bashforth or \emph{'RK4'} for 4th order Runge-Kutta.}
+\item{run_method}{Numerical integration method passed to
+\code{\link{rsim.run}()}. Either \emph{'AB'} for Adams-Bashforth or
+\emph{'RK4'} for 4th order Runge-Kutta.}
 
 \item{run_years}{A numeric vector of years over which to run the simulation.}
 
-\item{verbose}{Logical; if \code{FALSE}, returns the NLL fit score. If \code{TRUE}, returns
-the complete simulation run object. Defaults to \code{F}.}
+\item{verbose}{Logical; if \code{FALSE} (the default), returns the NLL fit score.
+If \code{TRUE}, returns the complete simulation run object.}
 
 \item{penalty_weight}{Numeric value to scale the L2 penalty term for parameter
 regularization. Defaults to \code{0}.}
@@ -46,28 +49,58 @@ regularization. Defaults to \code{0}.}
 \item{nll_details}{Logical; if \code{TRUE} and \code{verbose = FALSE}, returns a list
 breaking down the total NLL into base error and penalty components.}
 
-\item{...}{Additional arguments (currently swallowed and unused by the function).}
+\item{...}{Additional arguments, ignored. Allows extra arguments passed by an
+optimizer without error.}
 }
 \value{
 \itemize{
-\item If \code{verbose = TRUE}: Returns an \code{Rsim} simulation run output object.
+\item If \code{verbose = TRUE}: Returns an \code{Rsim.output} object from
+\code{\link{rsim.run}()}.
 \item If \code{verbose = FALSE} and \code{nll_details = FALSE}: Returns a single numeric value
 representing the total penalized negative log-likelihood.
 \item If \code{verbose = FALSE} and \code{nll_details = TRUE}: Returns a named list containing
-\code{total_nll}, \code{base_error}, and \code{penalty_term}.
+\code{total_nll}, \code{base_error}, and \code{penalty_term} (unless all \code{values} are
+\code{NA}, in which case the single numeric value is returned).
 }
 }
 \description{
-Applies parameter modifications to an \code{Rpath} scene, runs the simulation, and
+Applies parameter modifications to an \code{Rsim.scenario}, runs the simulation, and
 either returns the full simulation output or evaluates the fit against
 observation data using a penalized negative log-likelihood.
 }
 \details{
 This function translates the defined fitting variables into the appropriate
-variables of an Rsim.scenario object and runs an rsim simulation with the
-resulting scenario. Applying an \code{"mzero"}
-parameter to a species replaces the Rsim.scenario$params$MzeroMort paramter
-for that species. \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are applied using
-the formula for each predator/prey link \code{Rsim.scenario$params$VV(predator, prey) =   
-(1 + exp(log(Rsim.scenario$params$VV(predator, prey)-1) + preddiff + preydiff + ppdiff))}
+variables of an \code{Rsim.scenario} object (see \code{\link{rsim.fit.apply}()})
+and runs an Rsim simulation with the resulting scenario. Applying an
+\code{"mzero"} parameter to a group replaces \code{Rsim.scenario$params$MzeroMort} for
+that group. \code{"predvul"}, \code{"preyvul"}, and \code{"ppvul"} are applied to each
+predator/prey link using the formula
+\code{VV_new = 1 + exp(log(VV_base - 1) + preddiff + preydiff + ppdiff)}.
+
+The penalty term is \code{penalty_weight * sum(values^2)}. If all \code{values} are
+\code{NA}, the scenario is run unmodified and no penalty is added.
+
+Because the first argument is \code{values}, this function can be passed directly
+to optimizers such as \code{\link[stats]{optim}()}.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}

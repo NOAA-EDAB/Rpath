@@ -7,15 +7,16 @@
 rsim.fit.remove.bio.timeseries(Rsim.scenario, timeseries)
 }
 \arguments{
-\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data setup.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with biomass fitting data
+added by \code{\link{read.fitting.biomass}()}.}
 
 \item{timeseries}{A character vector of \code{ID} strings representing the timeseries
-to be removed (e.g., \code{"SpeciesName:SurveySource"}).  Existing timeseries
-IDs can be listed using the \code{rsim.fit.list.bio.series} function.}
+to be removed, in the form \code{"Group:Source"}. Existing timeseries IDs can be
+listed using \code{\link{rsim.fit.list.bio.series}()}.}
 }
 \value{
-Modifies and returns the \code{Rsim.scenario} object, with the specified timeseries
-removed from the \code{Rsim.scenario$fitting$Biomass} data frame.
+The \code{Rsim.scenario} object with the specified timeseries removed from
+\code{Rsim.scenario$fitting$Biomass}.
 }
 \description{
 Removes specific biomass observation timeseries from an \code{Rsim} scenario
@@ -24,6 +25,28 @@ object based on their unique identification strings.
 \details{
 This is a utility function used to drop specific observation datasets (e.g.,
 a specific survey for a specific species) prior to running a model fit.
-It filters the \code{scene$fitting$Biomass} data frame, keeping only the rows
-where the \code{ID} does NOT match the values provided in the \code{timeseries} argument.
+It filters the \code{Rsim.scenario$fitting$Biomass} data frame, keeping only the
+rows where the \code{ID} does NOT match the values provided in the \code{timeseries}
+argument.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}

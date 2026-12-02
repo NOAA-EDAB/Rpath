@@ -7,7 +7,8 @@
 rsim.fit.set.bio.wt(Rsim.scenario, group, source, wt)
 }
 \arguments{
-\item{Rsim.scenario}{An Rsim scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with biomass fitting data
+added by \code{\link{read.fitting.biomass}()}.}
 
 \item{group}{A character string or vector of group names to update.}
 
@@ -16,17 +17,39 @@ rsim.fit.set.bio.wt(Rsim.scenario, group, source, wt)
 \item{wt}{A numeric value to assign as the new weight.}
 }
 \value{
-Modifies and returns the \code{Rsim.scenario}object with the
-updated weights applied to \code{Rsim.scenario$fitting$Biomass}.
+The \code{Rsim.scenario} object with the updated weights applied to
+\code{Rsim.scenario$fitting$Biomass}.
 }
 \description{
 Updates the statistical weighting (\code{wt}) for specific biomass observation timeseries
-prior to running a model fit in an \code{Rsim} simulation scene. Matches are based
-on both the functional group and the survey source.
+prior to running a model fit. Matches are based on both the functional group
+and the survey source.
 }
 \details{
-This function locates all observation rows in the \code{Rsim.scenario$fitting$Biomass} data
-frame that match BOTH the specified \code{group} and \code{source} names. It replaces
-their \code{"wt"} column with the provided \code{wt} value. If the specific combination
-is not found in the biomass data, it issues a warning and returns the scene unmodified.
+This function locates all observation rows in the \code{Rsim.scenario$fitting$Biomass}
+data frame that match BOTH the specified \code{group} and \code{source} names. It
+replaces their \code{wt} column with the provided \code{wt} value. If the combination
+is not found in the biomass data, it issues a warning and returns the
+scenario unmodified.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}
