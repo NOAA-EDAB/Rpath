@@ -7,27 +7,58 @@
 rsim.plot.fit(Rsim.scenario, Rsim.output, species.list, scene.name = NULL)
 }
 \arguments{
-\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with fitting data added by
+\code{\link{read.fitting.biomass}()} and/or \code{\link{read.fitting.catch}()}.}
 
-\item{Rsim.output}{An \code{Rsim} simulation output object resulting from a fitted run.}
+\item{Rsim.output}{An \code{Rsim.output} object from \code{\link{rsim.run}()} or
+\code{\link{rsim.fit.run}()} with \code{verbose = TRUE}.}
 
-\item{species.list}{A character vector of species names to include in the plots.}
+\item{species.list}{A character vector of group names to include in the plots.}
 
 \item{scene.name}{An optional character string used to label the main title
-of the plots. Defaults to \code{NULL} (resulting in a blank space).}
+of the plots. Defaults to \code{NULL} (no label).}
 }
 \value{
-Invoked for its side effect of drawing plots to external graphics devices.
-Returns \code{NULL}.
+Called for its side effect of drawing plots to new graphics devices.
+Returns \code{NULL} invisibly.
 }
 \description{
 Generates multi-panel diagnostic plots comparing simulation run outputs against
-observed biomass and catch data across a specified list of species.
+observed biomass and catch data across a specified list of groups.
 }
 \details{
-This function opens two separate graphic windows. The first displays biomass
-fits, iterating through all available data sources for each specified species.
-The second window displays catch fits. Both plots include an overarching title
-that dynamically calculates and reports the negative log-likelihood (NLL) of
-the fit.
+This function opens two new graphics devices (outside the RStudio plot pane).
+The first displays biomass fits, with one panel for each data source of each
+group. The second displays catch fits, with one panel per group. Both include
+an overall title reporting the total negative log-likelihood (NLL) of the fit.
+
+In each panel, the line is the model estimate, points and bars are the
+observations (scaled by the survey q for biomass) with approximate 95
+percent log-normal confidence intervals, and the dotted red line is the
+base (Ecopath) biomass or catch.
+
+Groups in \code{species.list} that are not in the model are skipped with a warning.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.plot.fitspecies]{rsim.plot.fitspecies()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}

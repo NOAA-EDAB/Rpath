@@ -44,6 +44,7 @@ Other Rsim functions:
 \code{\link[=rsim.plot]{rsim.plot()}},
 \code{\link[=rsim.run]{rsim.run()}},
 \code{\link[=rsim.scenario]{rsim.scenario()}},
+\code{\link[=rsim.sense]{rsim.sense()}},
 \code{\link[=rsim.step]{rsim.step()}}
 }
 \concept{Rsim functions}

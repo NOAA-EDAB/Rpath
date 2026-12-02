@@ -56,6 +56,8 @@ Other Fitting functions:
 \code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
 \code{\link[=rsim.fit.table]{rsim.fit.table()}},
 \code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.plot.fit]{rsim.plot.fit()}},
+\code{\link[=rsim.plot.fitspecies]{rsim.plot.fitspecies()}},
 \code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
 }
 \concept{Fitting functions}

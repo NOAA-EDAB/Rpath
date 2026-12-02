@@ -2,34 +2,60 @@
 % Please edit documentation in R/ecofitting_plots.R
 \name{rsim.plot.fitspecies}
 \alias{rsim.plot.fitspecies}
-\title{Plot Full Biomass and Catch Fits for a Single Species
-Generates a multi-panel figure displaying the simulation fits for a single
-species across all available biomass observation sources, alongside its catch
-fitting data.}
+\title{Plot Full Biomass and Catch Fits for a Single Species}
 \usage{
 rsim.plot.fitspecies(Rsim.scenario, Rsim.output, species)
 }
 \arguments{
-\item{Rsim.scenario}{An \code{Rsim} scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with fitting data added by
+\code{\link{read.fitting.biomass}()} and/or \code{\link{read.fitting.catch}()}.}
 
-\item{Rsim.output}{An \code{Rsim} simulation output object resulting from a fitted run.}
+\item{Rsim.output}{An \code{Rsim.output} object from \code{\link{rsim.run}()} or
+\code{\link{rsim.fit.run}()} with \code{verbose = TRUE}.}
 
-\item{species}{A single character string representing the species name.}
+\item{species}{A single character string giving the group name. If more than
+one is supplied, only the first is used, with a warning.}
 }
 \value{
-Invoked for its side effect of drawing a multi-panel plot to the active
-graphics device. Returns \code{NULL}.
+Called for its side effect of drawing a multi-panel plot to a new
+graphics device. Returns \code{NULL} invisibly.
 }
 \description{
-Plot Full Biomass and Catch Fits for a Single Species
 Generates a multi-panel figure displaying the simulation fits for a single
-species across all available biomass observation sources, alongside its catch
+group across all available biomass observation sources, alongside its catch
 fitting data.
 }
 \details{
-This function aggregates the biomass and catch visualization into a single row
-of plots. It dynamically determines the number of biomass data sources for the
-specified species and configures the graphics layout (\code{par(mfrow)}) to fit all
-biomass plots plus one additional panel for the catch plot. It calculates
-log-normal confidence intervals for observations and overlays base reference lines.
+This function opens a new graphics device (outside the RStudio plot pane) and
+draws a single row of plots: one panel for each biomass data source for the
+group, plus one panel for catch. If the group has no catch data, the catch
+panel is labeled "No Data".
+
+Panels are drawn as in \code{\link{rsim.plot.fit}()}: the line is the model
+estimate, points and bars are the observations with approximate 95 percent
+log-normal confidence intervals, and the dotted red line is the base
+(Ecopath) biomass or catch.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.plot.fit]{rsim.plot.fit()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}
