@@ -65,3 +65,4 @@ Depends:
 Config/testthat/edition: 3
 LazyData: true
 Config/roxygen2/version: 8.1.1
+Roxygen: list(markdown = TRUE)

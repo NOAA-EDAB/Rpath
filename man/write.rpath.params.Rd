@@ -16,8 +16,8 @@ was created using \code{\link{create.rpath.params}()} or \code{\link{read.rpath.
 }
 \value{
 Outputs a series of .csv files named by the provided eco.name and the
- parameters they represent.  For example the model parameters will be named
- "eco.name_model.csv".
+parameters they represent.  For example the model parameters will be named
+"eco.name_model.csv".
 }
 \description{
 Creates a series of .csv files from an \code{Rpath.params} object.

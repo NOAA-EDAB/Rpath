@@ -16,13 +16,13 @@ summarize.for.webplot(Rpath.obj, fleets = FALSE, box.order = NULL)
 \value{
 Returns a list of length 2. The first element, \code{pointmap} is a data table of
 the functional group names, group numbers, type (0- living, 1- producer, 2- detritus, 3- fleet),
-trophic level, biomass, and \code{x.pos} which determines the x coordinate of the node 
-when plotting. The second element is a data table with one row for each trophic connection, 
+trophic level, biomass, and \code{x.pos} which determines the x coordinate of the node
+when plotting. The second element is a data table with one row for each trophic connection,
 and columns for predator and prey trophic levels, predator and prey \code{x.pos} from \code{pointmap},
 and predator and prey group numbers (\code{id}).
 }
 \description{
-Prepare and summarize food web model for plotting by generating x-values for node 
+Prepare and summarize food web model for plotting by generating x-values for node
 locations and creating a data frame of all trophic connections. This function could also
 be used to build custom plotting functions.
 }

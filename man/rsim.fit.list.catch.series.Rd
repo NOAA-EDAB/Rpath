@@ -7,19 +7,42 @@
 rsim.fit.list.catch.series(Rsim.scenario)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` scenario list object containing 
-fitting data setup.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with catch fitting data added
+by \code{\link{read.fitting.catch}()}.}
 }
 \value{
-A list containing a single element, `groups`, which holds a vector 
-  of the unique group names present in the catch data.
+A list containing a single element, \code{groups}, which holds a vector
+of the unique group names present in the catch data.
 }
 \description{
-Extracts the unique species or functional groups that have observation data 
-within the catch fitting matrix of an `Rsim` simulation scenario.
+Extracts the unique species or functional groups that have observation data
+within the catch fitting data of an \code{Rsim.scenario}.
 }
 \details{
-This is a helper function designed to quickly identify which groups have 
-empirical catch data loaded into the scenario. It reads the `Group` column 
-from the `Rsim.scenario$fitting$Catch` data frame and returns the unique values.
+This is a helper function designed to quickly identify which groups have
+observed catch data loaded into the scenario. It reads the \code{Group} column
+from the \code{Rsim.scenario$fitting$Catch} data frame and returns the unique values.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.plot.fit]{rsim.plot.fit()}},
+\code{\link[=rsim.plot.fitspecies]{rsim.plot.fitspecies()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}

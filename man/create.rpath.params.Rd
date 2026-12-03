@@ -16,10 +16,10 @@ Fleet = 3.}
 }
 \value{
 Outputs a list object of \code{Rpath.params} which are populated with values
- of NA or logical default values.  Values can then be filled in using
- R.  Use \code{check.rpath.params()} to ensure parameter files are filled out
- correctly (NOTE: This does not ensure data is correct just that it is
- in the right places).
+of NA or logical default values.  Values can then be filled in using
+R.  Use \code{check.rpath.params()} to ensure parameter files are filled out
+correctly (NOTE: This does not ensure data is correct just that it is
+in the right places).
 }
 \description{
 Creates a shell of the \code{Rpath.params} list object which contains the \emph{model}, \emph{diet},

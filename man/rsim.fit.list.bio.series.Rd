@@ -7,22 +7,48 @@
 rsim.fit.list.bio.series(Rsim.scenario)
 }
 \arguments{
-\item{Rsim.scenario}{An `Rsim` simulation scene list object containing 
-the fitting data setup.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with biomass fitting data
+added by \code{\link{read.fitting.biomass}()}.}
 }
 \value{
-A list containing three elements: 
-  * `groups`: A character vector of unique species/groups.
-  * `sources`: A character vector of unique survey sources.
-  * `all`: A character vector of unique combinations (`"Group:Source"`).
+A list containing three elements:
+\itemize{
+\item \code{groups}: A character vector of unique groups.
+\item \code{sources}: A character vector of unique survey sources.
+\item \code{all}: A character vector of unique \code{"Group:Source"} combinations. These
+are the IDs used by \code{\link{rsim.fit.remove.bio.timeseries}()}.
+}
 }
 \description{
-Extracts all unique groups, survey sources, and combined identifiers from 
-the biomass fitting data within an `Rsim` simulation scene.
+Extracts all unique groups, survey sources, and combined identifiers from
+the biomass fitting data within an \code{Rsim.scenario}.
 }
 \details{
-This helper function reads the `Group` and `Source` columns from the 
-`scene$fitting$Biomass` data frame. It returns a summary list containing 
-the unique functional groups, the unique survey sources, and the unique 
-combinations of the two formatted as `"Group:Source"`.
+This helper function reads the \code{Group} and \code{Source} columns from the
+\code{Rsim.scenario$fitting$Biomass} data frame. It returns a summary list
+containing the unique functional groups, the unique survey sources, and the
+unique combinations of the two formatted as \code{"Group:Source"}.
 }
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.set.q]{rsim.fit.set.q()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.plot.fit]{rsim.plot.fit()}},
+\code{\link[=rsim.plot.fitspecies]{rsim.plot.fitspecies()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}

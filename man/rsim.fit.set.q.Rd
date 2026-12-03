@@ -14,34 +14,64 @@ rsim.fit.set.q(
 )
 }
 \arguments{
-\item{Rsim.scenario}{An Rsim scenario object containing the fitting data.}
+\item{Rsim.scenario}{An \code{Rsim.scenario} object with biomass fitting data
+added by \code{\link{read.fitting.biomass}()}.}
 
-\item{group}{A character string (or vector) of the functional group(s) to update.}
+\item{group}{A character string or vector of group names to update.}
 
-\item{source}{A character string (or vector) of the survey source(s) to update.}
+\item{source}{A character string or vector of survey source names to update.}
 
 \item{q}{An optional numeric value to directly set the catchability coefficient.}
 
-\item{years}{An optional numeric or character vector of years used to calculate `q` empirically.}
+\item{years}{An optional numeric or character vector of years used to calculate \code{q} empirically.}
 
-\item{type}{An optional character string to set the timeseries type (defaults to `"fixed"`).}
+\item{type}{An optional character string giving the timeseries \code{Type} to
+assign in modes 2 and 3. If \code{NULL} (the default), \code{"fixed"} is used.}
 }
 \value{
-Modifies and returns the `Rsim.scenario` (scene) object with updated 
-  `initial_q` and `Type` columns in the `scene$fitting$Biomass` data frame.
+The \code{Rsim.scenario} object with updated \code{initial_q} and \code{Type}
+columns in \code{Rsim.scenario$fitting$Biomass}.
 }
 \description{
-Updates the catchability coefficient (`initial_q`) and timeseries `Type` for 
-specific biomass observations within an `Rpath` simulation scene.
+Updates the catchability coefficient (\code{initial_q}) and timeseries \code{Type} for
+specific biomass observations within an \code{Rsim.scenario}.
 }
 \details{
 This function operates in three distinct modes depending on the arguments provided:
-1. **Default Reset (`q` and `years` are `NULL`):** Resets `initial_q` to `1.0` 
-   and sets `Type` to `"index"`.
-2. **Direct Assignment (`q` is provided):** Assigns the provided numeric `q` 
-   to `initial_q` and assigns the specified `type` (which defaults to `"fixed"`).
-3. **Empirical Calculation (`years` is provided, `q` is `NULL`):** Calculates `q` 
-   by taking the mean observed biomass (`Value * Scale`) over the specified 
-   `years` and dividing it by the model's base reference biomass (`B_BaseRef`) 
-   for the specified `group`.
+\enumerate{
+\item \strong{Default Reset (\code{q} and \code{years} are \code{NULL}):} Resets \code{initial_q} to \code{1.0}
+and sets \code{Type} to \code{"index"}. The \code{type} argument is ignored.
+\item \strong{Direct Assignment (\code{q} is provided):} Assigns the provided numeric \code{q}
+to \code{initial_q} and sets \code{Type} to \code{type}.
+\item \strong{Empirical Calculation (\code{years} is provided, \code{q} is \code{NULL}):} Calculates \code{q}
+by taking the mean observed biomass (\code{Value * Scale}) over the specified
+\code{years} and dividing it by the model's base reference biomass (\code{B_BaseRef})
+for the specified \code{group}, then sets \code{Type} to \code{type}.
 }
+
+If no matching data are found, or if the supplied or calculated \code{q} is
+missing or not positive, a warning is issued and \code{q} is left unchanged.
+}
+\seealso{
+Other Fitting functions:
+\code{\link[=fitcatch.to.forcecatch]{fitcatch.to.forcecatch()}},
+\code{\link[=get.pp.link]{get.pp.link()}},
+\code{\link[=read.fitting.biomass]{read.fitting.biomass()}},
+\code{\link[=read.fitting.catch]{read.fitting.catch()}},
+\code{\link[=rsim.fit.apply]{rsim.fit.apply()}},
+\code{\link[=rsim.fit.list.bio.bysurvey]{rsim.fit.list.bio.bysurvey()}},
+\code{\link[=rsim.fit.list.bio.series]{rsim.fit.list.bio.series()}},
+\code{\link[=rsim.fit.list.catch.series]{rsim.fit.list.catch.series()}},
+\code{\link[=rsim.fit.obj]{rsim.fit.obj()}},
+\code{\link[=rsim.fit.obj.species]{rsim.fit.obj.species()}},
+\code{\link[=rsim.fit.remove.bio.timeseries]{rsim.fit.remove.bio.timeseries()}},
+\code{\link[=rsim.fit.run]{rsim.fit.run()}},
+\code{\link[=rsim.fit.set.bio.wt]{rsim.fit.set.bio.wt()}},
+\code{\link[=rsim.fit.set.catch.wt]{rsim.fit.set.catch.wt()}},
+\code{\link[=rsim.fit.table]{rsim.fit.table()}},
+\code{\link[=rsim.fit.update]{rsim.fit.update()}},
+\code{\link[=rsim.plot.fit]{rsim.plot.fit()}},
+\code{\link[=rsim.plot.fitspecies]{rsim.plot.fitspecies()}},
+\code{\link[=rsim.predprey.table]{rsim.predprey.table()}}
+}
+\concept{Fitting functions}

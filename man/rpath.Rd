@@ -9,7 +9,7 @@ rpath(Rpath.params, eco.name = NA, eco.area = 1)
 \arguments{
 \item{Rpath.params}{R object containing the parameters needed to create a
 \code{Rpath} model.  This is generated either by the \code{\link{create.rpath.params}()}
- or \code{\link{read.rpath.params}()} functions.}
+or \code{\link{read.rpath.params}()} functions.}
 
 \item{eco.name}{Optional name of the ecosystem which becomes an attribute of the
 \code{Rpath} model.}

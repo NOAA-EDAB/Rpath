@@ -9,13 +9,13 @@ check.rpath.params(Rpath.params)
 \arguments{
 \item{Rpath.params}{R object containing the parameters needed to create a
 \code{Rpath} model.  This is generated either by the \code{\link{create.rpath.params}()}
- or \code{\link{read.rpath.params}()} functions.}
+or \code{\link{read.rpath.params}()} functions.}
 }
 \value{
 Checks Rpath parameter files for consistency.  An error message will be produced if one of
- the logical checks fails. Checks include: verification that all types are represented (e.g. consumer, producer, detrital, and fleet);
- check if input parameters were entered correctly; check if Diet columns sum to 1.
- (NOTE: This does not ensure data is correct just that it is in the right places).
+the logical checks fails. Checks include: verification that all types are represented (e.g. consumer, producer, detrital, and fleet);
+check if input parameters were entered correctly; check if Diet columns sum to 1.
+(NOTE: This does not ensure data is correct just that it is in the right places).
 }
 \description{
 Logical check that the parameter files are filled out correctly, i.e. data is entered where it is

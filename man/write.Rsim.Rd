@@ -40,10 +40,18 @@ write.Rsim(Rsim.output, file = "output.csv")
 \seealso{
 Other Rsim functions:
 \code{\link[=extract.node]{extract.node()}},
+\code{\link[=rsim.deriv]{rsim.deriv()}},
+\code{\link[=rsim.diet]{rsim.diet()}},
+\code{\link[=rsim.fishing]{rsim.fishing()}},
+\code{\link[=rsim.forcing]{rsim.forcing()}},
+\code{\link[=rsim.mort]{rsim.mort()}},
 \code{\link[=rsim.params]{rsim.params()}},
 \code{\link[=rsim.plot]{rsim.plot()}},
 \code{\link[=rsim.run]{rsim.run()}},
 \code{\link[=rsim.scenario]{rsim.scenario()}},
+\code{\link[=rsim.sense]{rsim.sense()}},
+\code{\link[=rsim.stanzas]{rsim.stanzas()}},
+\code{\link[=rsim.state]{rsim.state()}},
 \code{\link[=rsim.step]{rsim.step()}}
 }
 \concept{Rsim functions}
