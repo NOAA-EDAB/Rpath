@@ -64,5 +64,5 @@ Depends:
     R (>= 4.0.0)
 Config/testthat/edition: 3
 LazyData: true
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Roxygen: list(markdown = TRUE)
