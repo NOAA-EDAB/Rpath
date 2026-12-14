@@ -1,11 +1,12 @@
 
 
-#' AB.params
+#' Anchovy Bay example Ecopath model
 #'
 #' Anchovy Bay (\code{AB.params}) is a sample ecosystem frequently used as an
 #' example ecosystem with EwE (see Christensen and Walters, 2024).
 #'
-#' @format An unbalanced Rpath model object that contains:
+#' @format An \code{Rpath.params} object (created by
+#'   \code{\link{create.rpath.params}}()) that contains:
 #' \describe{
 #'   \item{model}{A data.table containing Ecopath unbalanced ecosystem
 #'   parameters (base parameters and fisheries).}
@@ -13,21 +14,23 @@
 #'   \item{stanzas}{Parameters for multistanza groups.}
 #'   \item{pedigree}{A data.table containing the data quality (pedigree) for the
 #'   Ecopath model.}
-#'   ...
 #' }
 #' @source Christensen V, Walters CJ (2024) Ecosystem Modelling with EwE. The
+#'   University of British Columbia, Vancouver, BC. doi:10.14288/24d7-ab68
+#' @references Christensen V, Walters CJ (2024) Ecosystem Modelling with EwE. The
 #'   University of British Columbia, Vancouver, BC. doi:10.14288/24d7-ab68
 #' @examples
 #' # Balance the model
 #' AB_bal <- rpath(AB.params)
-#'  
+#'
 "AB.params"
 
-#' REco.params
+#' Rpath tutorial Ecopath model
 #'
 #' Rpath inputs for a tutorial Rpath ecosystem.
 #'
-#' @format An unbalanced Rpath model object that contains:
+#' @format An \code{Rpath.params} object (created by
+#'   \code{\link{create.rpath.params}}()) that contains:
 #' \describe{
 #'   \item{model}{A data.table containing Ecopath unbalanced ecosystem
 #'   parameters (base parameters and fisheries).}
@@ -35,7 +38,6 @@
 #'   \item{stanzas}{Parameters for multistanza groups.}
 #'   \item{pedigree}{A data.table containing the data quality (pedigree) for the
 #'   Ecopath model.}
-#'   ...
 #' }
 #' @seealso \code{vignette("ModelSetup", package = "Rpath")} for an example
 #' of how to build this tutorial ecosystem.
@@ -45,7 +47,7 @@
 #' @examples
 #' # Balance the model
 #' REco_bal <- rpath(REco.params)
-#' 
+#'
 "REco.params"
 
 #' Eastern Bering Sea 1990s Ecopath model 
@@ -53,7 +55,8 @@
 #' Rpath inputs for the eastern Bering Sea 1990s Ecopath model (53 biological 
 #' groups and 1 fleet).
 #'
-#' @format An unbalanced Rpath model object that contains:
+#' @format An \code{Rpath.params} object (created by
+#'   \code{\link{create.rpath.params}}()) that contains:
 #' \describe{
 #'   \item{model}{A data.table containing Ecopath unbalanced ecosystem
 #'   parameters (base parameters and fisheries).}
@@ -61,7 +64,6 @@
 #'   \item{stanzas}{Parameters for multistanza groups.}
 #'   \item{pedigree}{A data.table containing the data quality (pedigree) for the
 #'   Ecopath model.}
-#'   ...
 #' }
 #' @note This is an aggregated version of the 1990s eastern Bering Sea Ecopath
 #'   model of Aydin et al. (2007) and does not include stanzas.
@@ -75,7 +77,7 @@
 #' @examples
 #' # Balance the model
 #' ebs_bal <- rpath(Ecosense.EBS)
-#' 
+#'
 "Ecosense.EBS"
 
 #' Gulf of Alaska (west/central) 1990s Ecopath model 
@@ -83,7 +85,8 @@
 #' Rpath inputs for the Gulf of Alaska (west/central) 1990s Ecopath model (49 
 #' biological groups and 1 fleet).
 #'
-#' @format An unbalanced Rpath model object that contains:
+#' @format An \code{Rpath.params} object (created by
+#'   \code{\link{create.rpath.params}}()) that contains:
 #' \describe{
 #'   \item{model}{A data.table containing Ecopath unbalanced ecosystem
 #'   parameters (base parameters and fisheries).}
@@ -91,7 +94,6 @@
 #'   \item{stanzas}{Parameters for multistanza groups.}
 #'   \item{pedigree}{A data.table containing the data quality (pedigree) for the
 #'   Ecopath model.}
-#'   ...
 #' }
 #' @note This is an aggregated version of the 1990s Gulf of Alaska Ecopath model
 #'   of Aydin et al. (2007) and does not include stanzas.
@@ -105,7 +107,7 @@
 #' @examples
 #' # Balance the model
 #' goa_bal <- rpath(Ecosense.GOA)
-#' 
+#'
 "Ecosense.GOA"
 
 #' Eastern Chukchi Sea Ecopath model 
@@ -113,7 +115,8 @@
 #' Rpath inputs for the eastern Chukchi Sea Ecopath model (52 biological groups 
 #' and 1 fleet).
 #'
-#' @format An unbalanced Rpath model object that contains:
+#' @format An \code{Rpath.params} object (created by
+#'   \code{\link{create.rpath.params}}()) that contains:
 #' \describe{
 #'   \item{model}{A data.table containing Ecopath unbalanced ecosystem
 #'   parameters (base parameters and fisheries).}
@@ -121,7 +124,6 @@
 #'   \item{stanzas}{Parameters for multistanza groups.}
 #'   \item{pedigree}{A data.table containing the data quality (pedigree) for the
 #'   Ecopath model.}
-#'   ...   
 #' }
 #' @note This is an aggregated version of the eastern Chukchi Sea Ecopath model
 #'   of Whitehouse and Aydin (2016).
@@ -134,5 +136,5 @@
 #' @examples
 #' # Balance the model
 #' ecs_bal <- rpath(Ecosense.ECS)
-#' 
+#'
 "Ecosense.ECS"

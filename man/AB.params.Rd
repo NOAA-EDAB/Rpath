@@ -3,9 +3,10 @@
 \docType{data}
 \name{AB.params}
 \alias{AB.params}
-\title{AB.params}
+\title{Anchovy Bay example Ecopath model}
 \format{
-An unbalanced Rpath model object that contains:
+An \code{Rpath.params} object (created by
+\code{\link{create.rpath.params}}()) that contains:
 \describe{
 \item{model}{A data.table containing Ecopath unbalanced ecosystem
 parameters (base parameters and fisheries).}
@@ -13,7 +14,6 @@ parameters (base parameters and fisheries).}
 \item{stanzas}{Parameters for multistanza groups.}
 \item{pedigree}{A data.table containing the data quality (pedigree) for the
 Ecopath model.}
-...
 }
 }
 \source{
@@ -30,6 +30,10 @@ example ecosystem with EwE (see Christensen and Walters, 2024).
 \examples{
 # Balance the model
 AB_bal <- rpath(AB.params)
- 
+
+}
+\references{
+Christensen V, Walters CJ (2024) Ecosystem Modelling with EwE. The
+University of British Columbia, Vancouver, BC. doi:10.14288/24d7-ab68
 }
 \keyword{datasets}
