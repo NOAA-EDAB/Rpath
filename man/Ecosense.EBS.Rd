@@ -5,7 +5,8 @@
 \alias{Ecosense.EBS}
 \title{Eastern Bering Sea 1990s Ecopath model}
 \format{
-An unbalanced Rpath model object that contains:
+An \code{Rpath.params} object (created by
+\code{\link{create.rpath.params}}()) that contains:
 \describe{
 \item{model}{A data.table containing Ecopath unbalanced ecosystem
 parameters (base parameters and fisheries).}
@@ -13,7 +14,6 @@ parameters (base parameters and fisheries).}
 \item{stanzas}{Parameters for multistanza groups.}
 \item{pedigree}{A data.table containing the data quality (pedigree) for the
 Ecopath model.}
-...
 }
 }
 \source{
