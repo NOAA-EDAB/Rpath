@@ -31,15 +31,13 @@
 #'
 #'
 #'@examples
-#'\dontrun{
 #' # Read in Rpath parameter file, generate model object
 #' x <- rpath(AB.params)
-#' # Saves basic model parameters for all groups to the root directory of users project
-#' write.Rpath(x, file = "output.csv", morts = F)
-#' # Calculates natural mortality (M0), fishing mortality by fleet, and predation mortality by predator (M2) on each group
-#' # Writes output to an Rdata file in the root directory of users project
-#' write.Rpath(x, file = here::here("output.RData"), morts = T)
-#' }
+#' # Save basic model parameters for all groups to a temporary .csv file
+#' write.Rpath(x, file = tempfile(fileext = ".csv"), morts = FALSE)
+#' # Calculate natural mortality (M0), fishing mortality by fleet, and predation
+#' # mortality by predator (M2), and save to a temporary .RData file
+#' write.Rpath(x, file = tempfile(fileext = ".RData"), morts = TRUE)
 #' 
 #'@import utils
 #'@import data.table
@@ -126,7 +124,7 @@ write.Rpath <- function(x, file = NA, morts = F){
 #' # Run the Rsim simulation
 #' Rsim.output <- rsim.run(Rsim.scenario, method = "RK4", years = 1:50)
 #' # Save summary output to a .csv file
-#' write.Rsim(Rsim.output, file = "output.csv")
+#' write.Rsim(Rsim.output, file = tempfile(fileext = ".csv"))
 #' 
 #' 
 #'@import utils

@@ -83,8 +83,14 @@ frate.table <- function(Rsim.scenario) {
 #' Rpath <- rpath(AB.params)
 #' # Create a 50 yr Rsim scenario
 #' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
-#' # Change value of forcedFRate for Squids in years 3 through 5 to the value of 2 (for all months)
-#' Rsim.scenario.adjusted.fishing <- adjust.fishing(Rsim.scenario, parameter = "ForcedFRate", group = "cod", sim.year = 3:5, value = 2)
+#' # Change value of forcedFRate for cod in years 3 through 5 to the value of 2 (for all months)
+#' Rsim.scenario.adjusted.fishing <- adjust.fishing(
+#'   Rsim.scenario, 
+#'   parameter = "ForcedFRate", 
+#'   group = "cod", 
+#'   sim.year = 3:5, 
+#'   value = 2
+#' )
 #' head(Rsim.scenario.adjusted.fishing$fishing$ForcedFRate)
 #'
 #'
@@ -173,8 +179,12 @@ adjust.fishing <- function(
 #' # Create a 50 yr Rsim scenario
 #' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
 #' # Adjust the PBopt parameter for cod. Set to value = 2
-#' Rsim.scenario.adjusted <- adjust.scenario(Rsim.scenario, parameter="PBopt",group = "cod", groupto = "all", value = 2)
-#'
+#' Rsim.scenario.adjusted <- adjust.scenario(
+#'   Rsim.scenario,
+#'   parameter = "PBopt",
+#'   group = "cod",
+#'   value = 2
+#' )
 #'
 #'@export
 
@@ -353,11 +363,15 @@ adjust.forcing <- function(
 #'
 #'@examples
 #' # Read in Rpath parameter file and generate balanced model
-#' Rpath <- rpath(AB.params)
+#' Rpath <- rpath(REco.params)
 #' # Create a 50 yr Rsim scenario
-#' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
-#' stanzas <- rsim.stanzas(AB.params)
-#' Rsim.scenario.new <- set.rsim.scene(Rsim.scenario,stanzas=stanzas)
+#' Rsim.scenario <- rsim.scenario(Rpath, REco.params, years = 1:50)
+#' stanzas <- rsim.stanzas(
+#'   REco.params,
+#'   Rsim.scenario$start_state,
+#'   Rsim.scenario$params
+#' )
+#' Rsim.scenario.new <- set.rsim.scene(Rsim.scenario, stanzas = stanzas)
 #'
 #'
 #'
