@@ -37,11 +37,15 @@ that can be adjusted using this function are: \code{params},\code{start_state},
 }
 \examples{
 # Read in Rpath parameter file and generate balanced model
-Rpath <- rpath(AB.params)
+Rpath <- rpath(REco.params)
 # Create a 50 yr Rsim scenario
-Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
-stanzas <- rsim.stanzas(AB.params)
-Rsim.scenario.new <- set.rsim.scene(Rsim.scenario,stanzas=stanzas)
+Rsim.scenario <- rsim.scenario(Rpath, REco.params, years = 1:50)
+stanzas <- rsim.stanzas(
+  REco.params,
+  Rsim.scenario$start_state,
+  Rsim.scenario$params
+)
+Rsim.scenario.new <- set.rsim.scene(Rsim.scenario, stanzas = stanzas)
 
 
 

@@ -40,8 +40,12 @@ Rpath <- rpath(AB.params)
 # Create a 50 yr Rsim scenario
 Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
 # Adjust the PBopt parameter for cod. Set to value = 2
-Rsim.scenario.adjusted <- adjust.scenario(Rsim.scenario, parameter="PBopt",group = "cod", groupto = "all", value = 2)
-
+Rsim.scenario.adjusted <- adjust.scenario(
+  Rsim.scenario,
+  parameter = "PBopt",
+  group = "cod",
+  value = 2
+)
 
 }
 \seealso{

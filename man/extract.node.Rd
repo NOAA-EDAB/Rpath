@@ -27,12 +27,12 @@ Extracts group/node specific information from a scenario run using \code{rsim.ru
 \examples{
 # Read in Rpath parameter file and balance model
 Rpath <- rpath(Ecosense.EBS)
-# Create a 50 yr Rpath scenario
+# Create a 50 yr Rsim scenario
 Rsim.scenario <- rsim.scenario(Rpath, Ecosense.EBS, years = 1:50)
 # Run a scenario
 Rsim.output <- rsim.run(Rsim.scenario, method = "RK4", years = 1:50)
-# Extracts group (node) specific data from the simulation run
-group <- extract.node(Rsim.output,Rpath$Group['Squids'])
+# Extract group (node) specific data from the simulation run
+group <- extract.node(Rsim.output, "Squids")
 
 
 }

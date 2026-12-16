@@ -33,7 +33,7 @@ Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
 # Run the Rsim simulation
 Rsim.output <- rsim.run(Rsim.scenario, method = "RK4", years = 1:50)
 # Save summary output to a .csv file
-write.Rsim(Rsim.output, file = "output.csv")
+write.Rsim(Rsim.output, file = tempfile(fileext = ".csv"))
 
 
 }
