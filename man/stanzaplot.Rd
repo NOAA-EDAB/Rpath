@@ -15,7 +15,7 @@ stanzaplot(
 \code{Rpath} model.  This is generated either by the \code{\link{create.rpath.params}()}
 or \code{\link{read.rpath.params}()} functions.}
 
-\item{StanzaGroup}{The Stanza group's name to be plotted.Valid values are found in the
+\item{StanzaGroup}{The Stanza group's name to be plotted. Valid values are found in the
 \code{stanzas} field of the Rpath parameter file.}
 
 \item{line.cols}{A vector of four colors used to represent the population biomass,
@@ -25,7 +25,7 @@ relative number, individual weights, and stanza separation lines.}
 Creates a figure showing the break down of biomass and number per stanza.
 }
 \description{
-Plots the biomass composition of multistanza groups from an Rpath.stanzas object.
+Plots the biomass composition of multistanza groups from an Rpath.params object.
 }
 \examples{
 # Choose group with multiple stanzas
@@ -40,6 +40,7 @@ Other Rpath functions:
 \code{\link[=check.rpath.params]{check.rpath.params()}},
 \code{\link[=create.rpath.params]{create.rpath.params()}},
 \code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
 \code{\link[=read.rpath.params]{read.rpath.params()}},
 \code{\link[=rpath]{rpath()}},
 \code{\link[=rpath.consumers]{rpath.consumers()}},
@@ -50,6 +51,7 @@ Other Rpath functions:
 \code{\link[=rpath.mixotrophs]{rpath.mixotrophs()}},
 \code{\link[=rpath.producers]{rpath.producers()}},
 \code{\link[=rpath.stanzas]{rpath.stanzas()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
 \code{\link[=webplot]{webplot()}},
 \code{\link[=write.Rpath]{write.Rpath()}},
 \code{\link[=write.rpath.params]{write.rpath.params()}}

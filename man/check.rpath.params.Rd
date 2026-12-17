@@ -12,10 +12,12 @@ check.rpath.params(Rpath.params)
 or \code{\link{read.rpath.params}()} functions.}
 }
 \value{
-Checks Rpath parameter files for consistency.  An error message will be produced if one of
-the logical checks fails. Checks include: verification that all types are represented (e.g. consumer, producer, detrital, and fleet);
-check if input parameters were entered correctly; check if Diet columns sum to 1.
-(NOTE: This does not ensure data is correct just that it is in the right places).
+Called for its side effects; the return value is not meaningful. A warning
+is issued for each check that fails, and a message is printed saying whether the
+parameter object passed all checks. Checks include: verification that all types
+are represented (e.g. consumer, producer, detrital, and fleet); check if input
+parameters were entered correctly; check if Diet columns sum to 1. (NOTE: This
+does not ensure data is correct just that it is in the right places).
 }
 \description{
 Logical check that the parameter files are filled out correctly, i.e. data is entered where it is
@@ -26,6 +28,7 @@ Other Rpath functions:
 \code{\link[=MTI]{MTI()}},
 \code{\link[=create.rpath.params]{create.rpath.params()}},
 \code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
 \code{\link[=read.rpath.params]{read.rpath.params()}},
 \code{\link[=rpath]{rpath()}},
 \code{\link[=rpath.consumers]{rpath.consumers()}},
@@ -37,6 +40,7 @@ Other Rpath functions:
 \code{\link[=rpath.producers]{rpath.producers()}},
 \code{\link[=rpath.stanzas]{rpath.stanzas()}},
 \code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
 \code{\link[=webplot]{webplot()}},
 \code{\link[=write.Rpath]{write.Rpath()}},
 \code{\link[=write.rpath.params]{write.rpath.params()}}

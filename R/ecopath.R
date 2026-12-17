@@ -387,7 +387,7 @@ rpath <- function(Rpath.params, eco.name = NA, eco.area = 1) {
 #'@inheritParams rpath
 #'
 #'@return Calculates and adds biomass and consumption for trailing stanza groups.
-#'  Also adds weight at age and number at age for multi-staza groups.
+#'  Also adds weight at age and number at age for multi-stanza groups.
 #'
 #'@import data.table
 #'@export

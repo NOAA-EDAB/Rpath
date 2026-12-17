@@ -24,7 +24,7 @@ If \code{morts} = F, output reflects the basic parameters of the mass-balanced m
 \item{PB}{Vector of production:biomass ratios for each modeled group}
 \item{QB}{Vector of consumption:biomass ratios for each modeled group}
 \item{EE}{Vector of ecotrophic efficiency values for each modeled group}
-\item{GE}{Vector of gross efficiency values (production:comsumption ratios) for each modeled group}
+\item{GE}{Vector of gross efficiency values (production:consumption ratios) for each modeled group}
 \item{Removals}{Vector of total fishery removals for each modeled group}
 
 If \code{morts} = T, output reflects calculated mortality values for each group.
@@ -55,6 +55,7 @@ Other Rpath functions:
 \code{\link[=check.rpath.params]{check.rpath.params()}},
 \code{\link[=create.rpath.params]{create.rpath.params()}},
 \code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
 \code{\link[=read.rpath.params]{read.rpath.params()}},
 \code{\link[=rpath]{rpath()}},
 \code{\link[=rpath.consumers]{rpath.consumers()}},
@@ -66,6 +67,7 @@ Other Rpath functions:
 \code{\link[=rpath.producers]{rpath.producers()}},
 \code{\link[=rpath.stanzas]{rpath.stanzas()}},
 \code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
 \code{\link[=webplot]{webplot()}},
 \code{\link[=write.rpath.params]{write.rpath.params()}}
 }

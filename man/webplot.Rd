@@ -30,8 +30,10 @@ rpath object created from running \code{rpath()}.}
 \item{highlight}{Group number or name to highlight the connections of that group. Valid values are found in the
 \code{Group} field of the object created from running \code{rpath()}.}
 
-\item{highlight.col}{Color of the connections to the highlighted group, vector of length 3.
-Defaults to black for prey, red for predator, orange for fleet.}
+\item{highlight.col}{Vector of three colors for the highlighted group's
+connections, in this order: links to its prey, links to its predators, and
+links to the fleets that catch it. When a fleet is highlighted, links to the
+groups it catches use the first color. Default is black, red, orange.}
 
 \item{labels}{Logical whether or not to display group names.  If \code{TRUE} and \code{label.pos} = NULL, no
 points will be plotted, just label names.}
@@ -68,11 +70,14 @@ webplot(Rpath.obj, highlight = "cod",fleets = TRUE)
 
 }
 \seealso{
+\code{\link[=ggwebplot]{ggwebplot()}} for a ggplot2 version, \code{\link[=summarize.for.webplot]{summarize.for.webplot()}} to build custom plots.
+
 Other Rpath functions:
 \code{\link[=MTI]{MTI()}},
 \code{\link[=check.rpath.params]{check.rpath.params()}},
 \code{\link[=create.rpath.params]{create.rpath.params()}},
 \code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
 \code{\link[=read.rpath.params]{read.rpath.params()}},
 \code{\link[=rpath]{rpath()}},
 \code{\link[=rpath.consumers]{rpath.consumers()}},
@@ -84,6 +89,7 @@ Other Rpath functions:
 \code{\link[=rpath.producers]{rpath.producers()}},
 \code{\link[=rpath.stanzas]{rpath.stanzas()}},
 \code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
 \code{\link[=write.Rpath]{write.Rpath()}},
 \code{\link[=write.rpath.params]{write.rpath.params()}}
 }

@@ -19,7 +19,7 @@ a value of \emph{'all'} will affect all groups associated with the \code{groupto
 variable. Valid values are found in the \code{Group} field of the object created
 from running \code{rpath()}}
 
-\item{groupto}{The corresponding group who's parameter is affecting the group
+\item{groupto}{The corresponding group whose parameter is affecting the group
 variable. Required for parameters \code{QQ}, \code{DD}, \code{VV}, \code{HandleSwitch},\code{PredPredWeight},
 \code{PreyPreyWeight}}
 

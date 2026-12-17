@@ -83,7 +83,7 @@ frate.table <- function(Rsim.scenario) {
 #' Rpath <- rpath(AB.params)
 #' # Create a 50 yr Rsim scenario
 #' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
-#' # Change value of forcedFRate for Squids in years 3 through 5 to the value of 2 (for all months)
+#' # Change value of forcedFRate for cod in years 3 through 5 to the value of 2 (for all months)
 #' Rsim.scenario.adjusted.fishing <- adjust.fishing(Rsim.scenario, parameter = "ForcedFRate", group = "cod", sim.year = 3:5, value = 2)
 #' head(Rsim.scenario.adjusted.fishing$fishing$ForcedFRate)
 #'
@@ -162,7 +162,7 @@ adjust.fishing <- function(
 #'       a value of \emph{'all'} will affect all groups associated with the `groupto`
 #'       variable. Valid values are found in the `Group` field of the object created
 #'      from running \code{rpath()}
-#'@param groupto The corresponding group who's parameter is affecting the group
+#'@param groupto The corresponding group whose parameter is affecting the group
 #'       variable. Required for parameters \code{QQ}, \code{DD}, \code{VV}, \code{HandleSwitch},\code{PredPredWeight},
 #'       \code{PreyPreyWeight}
 #'@return Returns an \code{rsim.scenario()} object with the new parameter.
@@ -243,8 +243,18 @@ adjust.scenario <- function(
 #'
 #'@inheritParams adjust.fishing
 #'
-#'@param bymonth Boolean value that denotes whether to use sim.year/sim.month combo
-#'               or just sim.month as a sequential vector starting at 1.
+#' @param parameter Name of the forcing matrix to modify. One of:
+#'   * `ForcedPrey`: multiplier on the group's availability as prey
+#'   * `ForcedMort`: multiplier on other (non-predation) mortality
+#'   * `ForcedRecs`: multiplier on recruitment (multi-stanza groups)
+#'   * `ForcedSearch`: multiplier on predator search rate
+#'   * `ForcedActresp`: multiplier on active respiration
+#'   * `ForcedMigrate`: migration rate (biomass per year)
+#'   * `ForcedBio`: biomass held at a fixed value (-1 means not forced)
+#' @param bymonth Logical. If `FALSE` (default), the rows to modify are chosen by
+#'   `sim.year` and `sim.month`. If `TRUE`, `sim.year` is ignored and `sim.month`
+#'   gives row numbers in the monthly forcing matrix, counted sequentially from the
+#'   first month of the simulation (so 13 is the first month of year 2).
 #'
 #'@return Returns an Rsim.scenario object with the new parameter.
 #'

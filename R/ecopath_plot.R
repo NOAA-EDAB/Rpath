@@ -3,14 +3,17 @@
 #'Plots the food web associated with an Rpath object.
 #'
 #'@family Rpath functions
+#'@seealso [ggwebplot()] for a ggplot2 version, [summarize.for.webplot()] to build custom plots.
 #'
 #'@param Rpath.obj Rpath model created by \code{rpath()}.
 #'@param eco.name Optional name of the ecosystem.  Default is the `eco.name` attribute from the
 #'  rpath object created from running \code{rpath()}.
 #'@param highlight Group number or name to highlight the connections of that group. Valid values are found in the 
 #' `Group` field of the object created from running \code{rpath()}.
-#'@param highlight.col Color of the connections to the highlighted group, vector of length 3.
-#'  Defaults to black for prey, red for predator, orange for fleet.
+#'@param highlight.col Vector of three colors for the highlighted group's
+#'  connections, in this order: links to its prey, links to its predators, and
+#'  links to the fleets that catch it. When a fleet is highlighted, links to the
+#'  groups it catches use the first color. Default is black, red, orange.
 #'@param labels Logical whether or not to display group names.  If \code{TRUE} and \code{label.pos} = NULL, no 
 #'  points will be plotted, just label names.
 #'@param label.pos A position specifier for the labels.  Values of 1, 2, 3, 4
@@ -138,41 +141,46 @@ webplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.col 
 }
 
 #' ggplot routine for Rpath food web
-#' 
-#' Plots the food web associated with an Rpath object using ggplot functions
+#'
+#' Plots the food web associated with an Rpath object using ggplot functions.
+#'
+#' @family Rpath functions
+#' @seealso [webplot()] for a base graphics version, [summarize.for.webplot()] to build custom plots.
 #'
 #' @param Rpath.obj Rpath model created by the \code{rpath()} function.
-#' @param eco.name Optional name of the ecosystem. Default is the `eco.name` 
+#' @param eco.name Optional name of the ecosystem. Default is the `eco.name`
 #'                 attribute from the rpath object.
 #' @param line.col The color of the lines between nodes of the food web.
 #' @param highlight Set to the group number or name to highlight the connections of that group.
 #'  Valid values are found in the `Group` field of the object created from running \code{rpath()}.
-#' @param highlight.col Color of the connections to the highlighted group, vector of length 3.
-#'  Defaults to black = predator, red = prey, orange = fleet.
-#' @param labels Logical whether or not to display group names.  
-#' @param label.num Logical whether or not to display group numbers instead of points at nodes. 
+#' @param highlight.col Vector of three colors for the highlighted group's
+#'  connections, in this order: links to its prey, links to its predators, and
+#'  links to the fleets that catch it. When a fleet is highlighted, links to the
+#'  groups it catches use the first color. Default is black, red, orange.
+#' @param labels Logical whether or not to display group names.
+#' @param label.num Logical whether or not to display group numbers instead of points at nodes.
 #' If \code{TRUE}, \code{type.col} must be length 1, not 4.
-#' @param label.cex Numeric value of the relative size of the labels within the plot.
+#' @param label.cex Numeric multiplier on \code{text.size} for group names and numbers.
 #' @param fleets Logical value indicating whether or not to include fishing fleets in the food web.
-#' @param type.col The color of the points corresponding to the types of the group.  Can either be 
-#'  of length 1 or 4. Color order will be living, primary producers, detrital, and fleet groups.  
-#' @param box.order Vector of box numbers to change the default plot order. Must include all box numbers. 
+#' @param type.col The color of the points corresponding to the types of the group.  Can either be
+#'  of length 1 or 4. Color order will be living, primary producers, detrital, and fleet groups.
+#' @param box.order Vector of box numbers to change the default plot order. Must include all box numbers.
 #' Passed to \code{summarize.for.webplot()}
 #' @param line.alpha Transparency of lines between nodes of the food web.
-#' @param point.size Size of points at nodes. 
-#' @param text.size Size of text
+#' @param point.size Size of points at nodes.
+#' @param text.size Size of group names and numbers, in ggplot2 text units (mm).
 #' @param max.overlaps Maximum number of overlaps allowed for group labels by \code{ggrepel}
 #'
 #' @return Returns a ggplot object visualizing the food web
-#' 
+#'
 #' @examples
 #' # Read in Rpath parameter file, generate and name model object
 #' Rpath.obj <- rpath(AB.params, eco.name = "Anchovy Bay")
 #' # Plot food web diagram with all groups labeled, including fleets, using ggplot
 #' ggwebplot(Rpath.obj, labels = TRUE, fleets = TRUE)
 #' # Plot food web diagram without labels, highlighting connections of cod group
-#' ggwebplot(Rpath.obj, highlight = "cod",fleets = TRUE)
-#' 
+#' ggwebplot(Rpath.obj, highlight = "cod", fleets = TRUE)
+#'
 #' @import data.table
 #' @import ggplot2
 #' @import utils
@@ -200,7 +208,7 @@ ggwebplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.co
   # plot nodes
   if(length(type.col) == 1) {
     if(label.num) {
-      p <- p + geom_text(aes(x = x.pos, y = TL, label = GroupNum), size = text.size,
+      p <- p + geom_text(aes(x = x.pos, y = TL, label = GroupNum), size = text.size * label.cex,
                          col = type.col, data = pointmap)
     } else {
       p <- p + geom_point(aes(x = x.pos, y = TL), col = type.col, size = point.size,
@@ -217,7 +225,7 @@ ggwebplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.co
     if(labels) {
       p <- p + ggrepel::geom_text_repel(aes(x = x.pos, y = TL, label = Group), 
                                         max.overlaps = max.overlaps, 
-                                        size = text.size, data = pointmap)
+                                        size = text.size * label.cex, data = pointmap)
     }
     
     # highlight group
@@ -226,36 +234,47 @@ ggwebplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.co
       
       # make the highlight data frame
       highlight.df <- connections[prey.id == highlight | pred.id == highlight][,
-                                  type := factor(ifelse(pred.id == highlight, 'predator',
-                                                        ifelse(pred.id %in% pointmap[type==3, GroupNum], 
-                                                               'fleet', 'prey')),
-                                                 levels = c('predator', 'prey', 'fleet'))]
+                                                                               type := factor(ifelse(pred.id == highlight, 'prey',
+                                                                                                     ifelse(pred.id %in% pointmap[type==3, GroupNum], 
+                                                                                                            'fleet', 'predator')),
+                                                                                              levels = c('prey', 'predator', 'fleet'))]
       p <- p + geom_segment(aes(x = pred.x, y = pred.y, xend = prey.x, yend = prey.y,
                                 col = type),
                             data = highlight.df) +
-        scale_color_manual(values = highlight.col, name = 'Connection')
+        scale_color_manual(values = setNames(highlight.col, c('prey', 'predator', 'fleet')),
+                           name = 'Connection')
     }
     return(p)
 }
   
 #' Prepare food web model to plot
-#' 
-#' Prepare and summarize food web model for plotting by generating x-values for node 
-#' locations and creating a data frame of all trophic connections. This function could also
-#' be used to build custom plotting functions. 
-#' 
-#' @keywords internal
+#'
+#' Prepare and summarize food web model for plotting by generating x-values for node
+#' locations and creating a data frame of all trophic connections. This function can also
+#' be used to build custom plotting functions.
+#'
+#' @family Rpath functions
+#' @seealso [webplot()] and [ggwebplot()], which use this function.
 #'
 #' @param Rpath.obj Rpath model created by the \code{rpath()} function.
 #' @param fleets Logical value indicating whether or not to include fishing fleets in the food web.
-#' @param box.order Vector of box numbers to change the default plot order. Must include all box numbers
+#' @param box.order Vector of box numbers to change the default plot order. Must include all box numbers.
 #'
-#' @return Returns a list of length 2. The first element, \code{pointmap} is a data table of
+#' @return Returns a list of length 2. The first element, \code{pointmap}, is a data table of
 #' the functional group names, group numbers, type (0- living, 1- producer, 2- detritus, 3- fleet),
-#' trophic level, biomass, and \code{x.pos} which determines the x coordinate of the node 
-#' when plotting. The second element is a data table with one row for each trophic connection, 
-#' and columns for predator and prey trophic levels, predator and prey \code{x.pos} from \code{pointmap},
-#' and predator and prey group numbers (\code{id}). 
+#' trophic level, biomass, and \code{x.pos}, which determines the x coordinate of the node
+#' when plotting. \code{x.pos} includes a small random offset, so call \code{set.seed()} first
+#' for a reproducible layout. The second element, \code{connections}, is a data table with one
+#' row for each trophic connection, and columns for predator and prey trophic levels
+#' (\code{pred.y}, \code{prey.y}), \code{x.pos} (\code{pred.x}, \code{prey.x}), and group
+#' numbers (\code{pred.id}, \code{prey.id}).
+#'
+#' @examples
+#' Rpath.obj <- rpath(AB.params, eco.name = "Anchovy Bay")
+#' web <- summarize.for.webplot(Rpath.obj, fleets = TRUE)
+#' head(web$pointmap)
+#' head(web$connections)
+#'
 #' @import data.table
 #' @import utils
 #' @export
@@ -341,12 +360,12 @@ summarize.for.webplot <- function(Rpath.obj, fleets = FALSE, box.order = NULL){
 
 #'Plot routine for Ecopath multistanzas
 #'
-#'Plots the biomass composition of multistanza groups from an Rpath.stanzas object.
+#'Plots the biomass composition of multistanza groups from an Rpath.params object.
 #'
 #'@family Rpath functions
 #'
 #'@inheritParams rpath
-#'@param StanzaGroup The Stanza group's name to be plotted.Valid values are found in the 
+#'@param StanzaGroup The Stanza group's name to be plotted. Valid values are found in the 
 #' `stanzas` field of the Rpath parameter file.
 #'@param line.cols A vector of four colors used to represent the population biomass,
 #'relative number, individual weights, and stanza separation lines.
