@@ -175,10 +175,12 @@ create.rpath.params <- function(group, type, stgroup = NA) {
 #'
 #'@inheritParams rpath
 #'
-#'@return Checks Rpath parameter files for consistency.  A warning message will be produced if one of
-#'  the logical checks fails. Checks include: verification that all types are represented (e.g. consumer, producer, detrital, and fleet);
-#'  check if input parameters were entered correctly; check if Diet columns sum to 1.
-#'  (NOTE: This does not ensure data is correct just that it is in the right places).
+#'@return Called for its side effects; the return value is not meaningful. A warning
+#'  is issued for each check that fails, and a message is printed saying whether the
+#'  parameter object passed all checks. Checks include: verification that all types
+#'  are represented (e.g. consumer, producer, detrital, and fleet); check if input
+#'  parameters were entered correctly; check if Diet columns sum to 1. (NOTE: This
+#'  does not ensure data is correct just that it is in the right places).
 #'
 #'@import data.table
 #'@export
