@@ -175,7 +175,7 @@ create.rpath.params <- function(group, type, stgroup = NA) {
 #'
 #'@inheritParams rpath
 #'
-#'@return Checks Rpath parameter files for consistency.  An error message will be produced if one of
+#'@return Checks Rpath parameter files for consistency.  A warning message will be produced if one of
 #'  the logical checks fails. Checks include: verification that all types are represented (e.g. consumer, producer, detrital, and fleet);
 #'  check if input parameters were entered correctly; check if Diet columns sum to 1.
 #'  (NOTE: This does not ensure data is correct just that it is in the right places).
@@ -681,10 +681,10 @@ check.rpath.params <- function(Rpath.params) {
 #'@param stanzafile file location of the flat file containing the individual stanza
 #'  parameters for multistanza groups. If not specified a blank stanza list will
 #'  be created.
-#'@param pedfile file location of the flat file containing the \emph{pedgigree} parameters.
+#'@param pedfile file location of the flat file containing the \emph{pedigree} parameters.
 #'@return Outputs an \code{Rpath.param} object that can be used for Rpath and subsequently
-#'  Rsim.  (NOTE: This does function does not ensure data is correct or in the
-#'  correct locations.Run \code{check.rpath.params()} to ensure the appropriate columns are
+#'  Rsim.  (NOTE: This function does not ensure data is correct or in the
+#'  correct locations. Run \code{check.rpath.params()} to ensure the appropriate columns are
 #'  present).
 #'@export
 read.rpath.params <- function(

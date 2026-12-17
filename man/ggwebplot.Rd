@@ -33,15 +33,17 @@ attribute from the rpath object.}
 \item{highlight}{Set to the group number or name to highlight the connections of that group.
 Valid values are found in the \code{Group} field of the object created from running \code{rpath()}.}
 
-\item{highlight.col}{Color of the connections to the highlighted group, vector of length 3.
-Defaults to black = predator, red = prey, orange = fleet.}
+\item{highlight.col}{Vector of three colors for the highlighted group's
+connections, in this order: links to its prey, links to its predators, and
+links to the fleets that catch it. When a fleet is highlighted, links to the
+groups it catches use the first color. Default is black, red, orange.}
 
 \item{labels}{Logical whether or not to display group names.}
 
 \item{label.num}{Logical whether or not to display group numbers instead of points at nodes.
 If \code{TRUE}, \code{type.col} must be length 1, not 4.}
 
-\item{label.cex}{Numeric value of the relative size of the labels within the plot.}
+\item{label.cex}{Numeric multiplier on \code{text.size} for group names and numbers.}
 
 \item{fleets}{Logical value indicating whether or not to include fishing fleets in the food web.}
 
@@ -55,7 +57,7 @@ Passed to \code{summarize.for.webplot()}}
 
 \item{point.size}{Size of points at nodes.}
 
-\item{text.size}{Size of text}
+\item{text.size}{Size of group names and numbers, in ggplot2 text units (mm).}
 
 \item{max.overlaps}{Maximum number of overlaps allowed for group labels by \code{ggrepel}}
 }
@@ -63,7 +65,7 @@ Passed to \code{summarize.for.webplot()}}
 Returns a ggplot object visualizing the food web
 }
 \description{
-Plots the food web associated with an Rpath object using ggplot functions
+Plots the food web associated with an Rpath object using ggplot functions.
 }
 \examples{
 # Read in Rpath parameter file, generate and name model object
@@ -71,6 +73,31 @@ Rpath.obj <- rpath(AB.params, eco.name = "Anchovy Bay")
 # Plot food web diagram with all groups labeled, including fleets, using ggplot
 ggwebplot(Rpath.obj, labels = TRUE, fleets = TRUE)
 # Plot food web diagram without labels, highlighting connections of cod group
-ggwebplot(Rpath.obj, highlight = "cod",fleets = TRUE)
+ggwebplot(Rpath.obj, highlight = "cod", fleets = TRUE)
 
 }
+\seealso{
+\code{\link[=webplot]{webplot()}} for a base graphics version, \code{\link[=summarize.for.webplot]{summarize.for.webplot()}} to build custom plots.
+
+Other Rpath functions:
+\code{\link[=MTI]{MTI()}},
+\code{\link[=check.rpath.params]{check.rpath.params()}},
+\code{\link[=create.rpath.params]{create.rpath.params()}},
+\code{\link[=frate.table]{frate.table()}},
+\code{\link[=read.rpath.params]{read.rpath.params()}},
+\code{\link[=rpath]{rpath()}},
+\code{\link[=rpath.consumers]{rpath.consumers()}},
+\code{\link[=rpath.detrital]{rpath.detrital()}},
+\code{\link[=rpath.gears]{rpath.gears()}},
+\code{\link[=rpath.groups]{rpath.groups()}},
+\code{\link[=rpath.living]{rpath.living()}},
+\code{\link[=rpath.mixotrophs]{rpath.mixotrophs()}},
+\code{\link[=rpath.producers]{rpath.producers()}},
+\code{\link[=rpath.stanzas]{rpath.stanzas()}},
+\code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
+\code{\link[=webplot]{webplot()}},
+\code{\link[=write.Rpath]{write.Rpath()}},
+\code{\link[=write.rpath.params]{write.rpath.params()}}
+}
+\concept{Rpath functions}

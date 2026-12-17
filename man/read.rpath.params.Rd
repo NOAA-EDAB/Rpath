@@ -17,7 +17,7 @@ read.rpath.params(
 
 \item{dietfile}{file location of the flat file containing the \emph{diet} parameters.}
 
-\item{pedfile}{file location of the flat file containing the \emph{pedgigree} parameters.}
+\item{pedfile}{file location of the flat file containing the \emph{pedigree} parameters.}
 
 \item{stanzagroupfile}{file location of the flat file containing the \emph{group} parameters
 for multistanza groups. If not specified a blank stanza list will be created.}
@@ -28,8 +28,8 @@ be created.}
 }
 \value{
 Outputs an \code{Rpath.param} object that can be used for Rpath and subsequently
-Rsim.  (NOTE: This does function does not ensure data is correct or in the
-correct locations.Run \code{check.rpath.params()} to ensure the appropriate columns are
+Rsim.  (NOTE: This function does not ensure data is correct or in the
+correct locations. Run \code{check.rpath.params()} to ensure the appropriate columns are
 present).
 }
 \description{
@@ -41,6 +41,7 @@ Other Rpath functions:
 \code{\link[=check.rpath.params]{check.rpath.params()}},
 \code{\link[=create.rpath.params]{create.rpath.params()}},
 \code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
 \code{\link[=rpath]{rpath()}},
 \code{\link[=rpath.consumers]{rpath.consumers()}},
 \code{\link[=rpath.detrital]{rpath.detrital()}},
@@ -51,6 +52,7 @@ Other Rpath functions:
 \code{\link[=rpath.producers]{rpath.producers()}},
 \code{\link[=rpath.stanzas]{rpath.stanzas()}},
 \code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
 \code{\link[=webplot]{webplot()}},
 \code{\link[=write.Rpath]{write.Rpath()}},
 \code{\link[=write.rpath.params]{write.rpath.params()}}

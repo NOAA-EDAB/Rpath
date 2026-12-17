@@ -13,7 +13,7 @@ or \code{\link{read.rpath.params}()} functions.}
 }
 \value{
 Calculates and adds biomass and consumption for trailing stanza groups.
-Also adds weight at age and number at age for multi-staza groups.
+Also adds weight at age and number at age for multi-stanza groups.
 }
 \description{
 Uses the leading stanza to calculate the biomass and consumption of other stanzas
@@ -25,6 +25,7 @@ Other Rpath functions:
 \code{\link[=check.rpath.params]{check.rpath.params()}},
 \code{\link[=create.rpath.params]{create.rpath.params()}},
 \code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
 \code{\link[=read.rpath.params]{read.rpath.params()}},
 \code{\link[=rpath]{rpath()}},
 \code{\link[=rpath.consumers]{rpath.consumers()}},
@@ -35,6 +36,7 @@ Other Rpath functions:
 \code{\link[=rpath.mixotrophs]{rpath.mixotrophs()}},
 \code{\link[=rpath.producers]{rpath.producers()}},
 \code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=summarize.for.webplot]{summarize.for.webplot()}},
 \code{\link[=webplot]{webplot()}},
 \code{\link[=write.Rpath]{write.Rpath()}},
 \code{\link[=write.rpath.params]{write.rpath.params()}}

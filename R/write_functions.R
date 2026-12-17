@@ -19,7 +19,7 @@
 #'\item{PB}{Vector of production:biomass ratios for each modeled group}
 #'\item{QB}{Vector of consumption:biomass ratios for each modeled group}
 #'\item{EE}{Vector of ecotrophic efficiency values for each modeled group}
-#'\item{GE}{Vector of gross efficiency values (production:comsumption ratios) for each modeled group}
+#'\item{GE}{Vector of gross efficiency values (production:consumption ratios) for each modeled group}
 #'\item{Removals}{Vector of total fishery removals for each modeled group}
 #'
 #' If \code{morts} = T, output reflects calculated mortality values for each group. 

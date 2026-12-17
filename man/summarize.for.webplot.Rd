@@ -11,19 +11,52 @@ summarize.for.webplot(Rpath.obj, fleets = FALSE, box.order = NULL)
 
 \item{fleets}{Logical value indicating whether or not to include fishing fleets in the food web.}
 
-\item{box.order}{Vector of box numbers to change the default plot order. Must include all box numbers}
+\item{box.order}{Vector of box numbers to change the default plot order. Must include all box numbers.}
 }
 \value{
-Returns a list of length 2. The first element, \code{pointmap} is a data table of
+Returns a list of length 2. The first element, \code{pointmap}, is a data table of
 the functional group names, group numbers, type (0- living, 1- producer, 2- detritus, 3- fleet),
-trophic level, biomass, and \code{x.pos} which determines the x coordinate of the node
-when plotting. The second element is a data table with one row for each trophic connection,
-and columns for predator and prey trophic levels, predator and prey \code{x.pos} from \code{pointmap},
-and predator and prey group numbers (\code{id}).
+trophic level, biomass, and \code{x.pos}, which determines the x coordinate of the node
+when plotting. \code{x.pos} includes a small random offset, so call \code{set.seed()} first
+for a reproducible layout. The second element, \code{connections}, is a data table with one
+row for each trophic connection, and columns for predator and prey trophic levels
+(\code{pred.y}, \code{prey.y}), \code{x.pos} (\code{pred.x}, \code{prey.x}), and group
+numbers (\code{pred.id}, \code{prey.id}).
 }
 \description{
 Prepare and summarize food web model for plotting by generating x-values for node
-locations and creating a data frame of all trophic connections. This function could also
+locations and creating a data frame of all trophic connections. This function can also
 be used to build custom plotting functions.
 }
-\keyword{internal}
+\examples{
+Rpath.obj <- rpath(AB.params, eco.name = "Anchovy Bay")
+web <- summarize.for.webplot(Rpath.obj, fleets = TRUE)
+head(web$pointmap)
+head(web$connections)
+
+}
+\seealso{
+\code{\link[=webplot]{webplot()}} and \code{\link[=ggwebplot]{ggwebplot()}}, which use this function.
+
+Other Rpath functions:
+\code{\link[=MTI]{MTI()}},
+\code{\link[=check.rpath.params]{check.rpath.params()}},
+\code{\link[=create.rpath.params]{create.rpath.params()}},
+\code{\link[=frate.table]{frate.table()}},
+\code{\link[=ggwebplot]{ggwebplot()}},
+\code{\link[=read.rpath.params]{read.rpath.params()}},
+\code{\link[=rpath]{rpath()}},
+\code{\link[=rpath.consumers]{rpath.consumers()}},
+\code{\link[=rpath.detrital]{rpath.detrital()}},
+\code{\link[=rpath.gears]{rpath.gears()}},
+\code{\link[=rpath.groups]{rpath.groups()}},
+\code{\link[=rpath.living]{rpath.living()}},
+\code{\link[=rpath.mixotrophs]{rpath.mixotrophs()}},
+\code{\link[=rpath.producers]{rpath.producers()}},
+\code{\link[=rpath.stanzas]{rpath.stanzas()}},
+\code{\link[=stanzaplot]{stanzaplot()}},
+\code{\link[=webplot]{webplot()}},
+\code{\link[=write.Rpath]{write.Rpath()}},
+\code{\link[=write.rpath.params]{write.rpath.params()}}
+}
+\concept{Rpath functions}
