@@ -25,6 +25,18 @@ in the right places).
 Creates a shell of the \code{Rpath.params} list object which contains the \emph{model}, \emph{diet},
 \emph{multistanza}, and \emph{pedigree} parameters.
 }
+\examples{
+# Define groups, types (0 = consumer, 1 = producer, 2 = detritus, 3 = fleet),
+# and optional multistanza groupings
+groups <- c("Phyto", "Zoo", "FishJuv", "FishAdult", "Detritus", "Fleet")
+types  <- c(1, 0, 0, 0, 2, 3)
+stgroups <- c(NA, NA, "Fish", "Fish", NA, NA)
+
+# Create the empty parameter shell
+params <- create.rpath.params(group= groups, type= types, stgroup= stgroups)
+str(params, max.level = 1)
+ 
+}
 \seealso{
 Other Rpath functions:
 \code{\link[=MTI]{MTI()}},
