@@ -22,6 +22,17 @@ parameters they represent.  For example the model parameters will be named
 \description{
 Creates a series of .csv files from an \code{Rpath.params} object.
 }
+\examples{
+groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+types  <- c(1, 0, 0, 2, 3)
+params <- create.rpath.params(group = groups, type = types)
+
+# Write parameter CSVs to a temporary directory (CRAN-safe)
+tmp_dir <- tempdir()
+write.rpath.params(params, eco.name = "toy_eco", path = tmp_dir)
+list.files(tmp_dir, pattern = "^toy_eco_.*\\\\.csv$")
+ 
+}
 \seealso{
 Other Rpath functions:
 \code{\link[=MTI]{MTI()}},

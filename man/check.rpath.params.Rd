@@ -21,6 +21,28 @@ check if input parameters were entered correctly; check if Diet columns sum to 1
 Logical check that the parameter files are filled out correctly, i.e. data is entered where it is
 expected.
 }
+\examples{
+groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+types  <- c(1, 0, 0, 2, 3)
+params <- create.rpath.params(group = groups, type = types)
+
+# Populate model parameters
+params$model[, Biomass := c(10, 5, 2, 100, NA)]
+params$model[, PB      := c(100, 15, 1.5, NA, NA)]
+params$model[, QB      := c(NA, 45, 5, NA, NA)]
+params$model[, BioAcc  := c(0, 0, 0, 0, NA)]
+params$model[, Unassim := c(0, 0.2, 0.2, 0, NA)]
+params$model[, Detritus := c(1, 1, 1, 1, 1)]
+params$model[, Fleet   := c(0, 0, 0.5, 0, NA)]
+
+# Populate diet matrix (columns for consumers must sum to 1)
+params$diet[, Zoo  := c(0.8, 0, 0, 0.2, 0)]
+params$diet[, Fish := c(0, 1, 0, 0, 0)]
+
+# Validate parameter structure
+check.rpath.params(params)
+
+}
 \seealso{
 Other Rpath functions:
 \code{\link[=MTI]{MTI()}},

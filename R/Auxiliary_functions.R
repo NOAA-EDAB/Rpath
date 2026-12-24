@@ -10,6 +10,40 @@
 #'
 #'@return Returns a matrix of mixed trophic impacts.
 #'
+#'@examples
+#'
+#'#'@examples
+#' groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+#' types  <- c(1, 0, 0, 2, 3)
+#' params <- create.rpath.params(group = groups, type = types)
+#'
+#' # Populate model parameters (leave EE as NA so rpath() solves for it)
+#' params$model[, Biomass  := c(10, 5, 2, 100, NA)]
+#' params$model[, PB       := c(100, 15, 1.5, NA, NA)]
+#' params$model[, QB       := c(NA, 45, 5, NA, NA)]
+#' params$model[, BioAcc   := c(0, 0, 0, 0, NA)]
+#' params$model[, Unassim  := c(0, 0.2, 0.2, 0, NA)]
+#' params$model[, Detritus := c(1, 1, 1, 1, 1)]
+#' params$model[, Fleet    := c(0, 0, 0.5, 0, NA)]
+#'
+#' # Populate diet matrix
+#' params$diet[, Zoo  := c(0.8, 0, 0, 0.2, 0)]
+#' params$diet[, Fish := c(0, 1, 0, 0, 0)]
+#'
+#' # Run mass balance
+#' eco <- rpath(params, eco.name = "Toy Ecosystem", eco.area = 1)
+#' print(eco)
+#'
+#'
+#' # Run the rpath() example to create `params` and `eco`
+#' example("rpath", local = TRUE, echo = FALSE)
+#'
+#' # Calculate mixed trophic impacts
+#' mti_mat <- MTI(eco, params)
+#' round(mti_mat, 3)
+#'
+#'@import data.table
+#'@import MASS
 #'@export 
 MTI <- function(Rpath, Rpath.params){
   
@@ -23,15 +57,17 @@ MTI <- function(Rpath, Rpath.params){
   DCC <- AA
   
   # Diet matrix removing import row, group column, adding detrital columns
-  DCC[1:N_BIO,1:N_BIO] <- cbind(as.matrix(Rpath.params$diet[,-"Group"])[1:(dim(Rpath.params$diet)[1]-1),],
-                                matrix(0, nrow=dim(Rpath.params$diet)[1]-1, ncol=Rpath$NUM_DEAD))
+  DCC[1:N_BIO,1:N_BIO] <- cbind(as.matrix(Rpath.params$diet[,-"Group"])
+                                [1:(dim(Rpath.params$diet)[1]-1),],
+                                matrix(0, nrow=dim(Rpath.params$diet)[1]-1, 
+                                       ncol=Rpath$NUM_DEAD))
   
   # Landings only not discards in DCC (discards never included at all in this??)
   DCC[,(N_BIO+1):Rpath$NUM_GROUPS] <- Rpath$Landings 
   
   # Normalizing and cleaning DCC (diet composition and landings)
   DCC[is.na(DCC)] <- 0
-  DCC <- t(t(DCC)/colSums(DCC))
+  DCC             <- t(t(DCC)/colSums(DCC))
   DCC[is.nan(DCC) | is.infinite(DCC)] <- 0
   
   # Living total flows (and flows FROM detritus via diets, but not TO detritus)

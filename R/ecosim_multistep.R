@@ -11,6 +11,21 @@
 #'
 #'@return Returns an \code{Rsim.output} object.
 #'
+#'@examples
+#'
+#' Rpath <- rpath(AB.params)
+#' #Create a 50 yr Rsim scenario
+#' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
+#'
+#' # Run the first 5 years with Adams-Bashforth (AB)
+#' run1 <- rsim.run(Rsim.scenario, method = "AB", years = 1:10)
+#'
+#' # Step the simulation forward through year 50
+#' run_full <- rsim.step(Rsim.scenario, run1, method = "AB", year.end = 50)
+#'
+#' # Verify the appended annual biomass years
+#' rownames(run_full$annual_Biomass)
+#'
 #'@export
 #'
 rsim.step <- function(Rsim.scenario, Rsim.output, method = 'AB',year.end){
