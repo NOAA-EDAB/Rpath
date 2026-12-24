@@ -1,51 +1,3 @@
-################################################################################
-# KYA REPLACED WITH read.fitting.biomass.cv version below
-# read.fitting.biomass <- function(Rsim.scenario, cdat){
-#   
-#   # TODO KYA 7/24/24: add intelligent warning if missing column (e.g. Type)
-#   
-#   # Base variables
-#   SIM   <- Rsim.scenario
-#   years <- as.numeric(row.names(Rsim.scenario$fishing$ForcedFRate))
-#   species <- SIM$params$spname
-#   
-#   
-#   #cdat  <-read.csv(filename)
-#   missing_sp <- unique(cdat$Group[which(!(cdat$Group %in% species))])
-#   if(length(missing_sp)>0){
-#     warning("Following species in BIOMASS fit data not in model, dropped: ",missing_sp)
-#   }
-#   
-#   # drop Groups not found in model
-#   cmdat <- cdat[cdat$Group %in% species,]
-#   # drop lines with NAs in Value or Stdev or Scale
-#   c0dat <- cmdat[!is.na(cmdat$Value) & !is.na(cmdat$Stdev) & !is.na(cmdat$Scale),]
-#   # drop lines not in model run years
-#   c1dat <- c0dat[c0dat$Year %in% years,]
-#   # drop lines where Value, StDev or Scale are <=0
-#   ccdat <- c1dat[c1dat$Value>0 & c1dat$Stdev>0 & c1dat$Scale>0,]
-#   # replace NAs in type with index (maybe with future warning)
-#   ccdat$Type[is.na(ccdat$Type)] <- "index"
-#   
-#   #type <- as.character(rep("absolute",length(ccdat$YEAR)))
-#   ccdat$Year  <- as.character(ccdat$Year)
-#   ccdat$Group <- as.character(ccdat$Group)
-#   ccdat$Source <- as.character(ccdat$Source)
-#   ccdat$ID    <- paste(as.character(ccdat$Group),as.character(ccdat$Source),sep=":")
-#   
-#   obs  <- ifelse(as.numeric(ccdat$Scale)<0, as.numeric(ccdat$Value),
-#                  as.numeric(ccdat$Value) * as.numeric(ccdat$Scale))   
-#   sd   <- ifelse(as.numeric(ccdat$Scale)<0, as.numeric(ccdat$Stdev),
-#                  as.numeric(ccdat$Stdev) * as.numeric(ccdat$Scale))   
-#   wt   <- rep(1,length(obs))
-#   initial_q   <- rep(1,length(obs))
-#   SIM$fitting$Biomass <- cbind(ccdat,obs,sd,initial_q,wt)
-#   
-#   return(SIM)
-#   
-# }
-
-################################################################################
 #' Read and Process Biomass Fitting Data
 #'
 #' Reads, cleans, and formats biomass observation data to prepare it for model
@@ -144,7 +96,7 @@ read.fitting.biomass <- function(Rsim.scenario, biomass_data){
   
 }
 
-################################################################################
+
 #' Read and Process Catch Fitting Data
 #'
 #' Reads, cleans, and formats catch observation data to prepare it for model
@@ -206,7 +158,7 @@ read.fitting.catch <- function(Rsim.scenario, catch_data){
   return(SIM)
 }
 
-################################################################################
+
 #' Remove Biomass Timeseries from Fitting Data
 #'
 #' Removes specific biomass observation timeseries from an `Rsim` scenario 
@@ -228,6 +180,11 @@ read.fitting.catch <- function(Rsim.scenario, catch_data){
 #' @return The `Rsim.scenario` object with the specified timeseries removed from
 #'   `Rsim.scenario$fitting$Biomass`.
 #'
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' scene2 <- rsim.fit.remove.bio.timeseries(scene, "Zoo:Plankton")
+#' rsim.fit.list.bio.series(scene2)$all
+#'
 #' @family Fitting functions
 #'
 #'@export
@@ -236,7 +193,6 @@ rsim.fit.remove.bio.timeseries <- function(Rsim.scenario, timeseries){
   return(Rsim.scenario)
 }
 
-################################################################################
 #' Convert Fitting Catch to Forced Catch in Rsim Scenario
 #'
 #' Integrates observed catch data into an `Rsim.scenario` by zeroing out
@@ -263,6 +219,11 @@ rsim.fit.remove.bio.timeseries <- function(Rsim.scenario, timeseries){
 #'
 #' @return The `Rsim.scenario` object with updated `ForcedEffort`,
 #'   `ForcedFRate`, and `ForcedCatch` matrices.
+#'
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' scene_fc <- fitcatch.to.forcecatch(scene, eco)
+#' scene_fc$fishing$ForcedCatch[, "Fish"]
 #'
 #' @family Fitting functions
 #'
@@ -295,7 +256,7 @@ fitcatch.to.forcecatch <- function(Rsim.scenario, Rpath){
   
 }
 
-#################################################################################
+
 #' List Catch Timeseries Groups
 #'
 #' Extracts the unique species or functional groups that have observation data 
@@ -311,6 +272,10 @@ fitcatch.to.forcecatch <- function(Rsim.scenario, Rpath){
 #'
 #' @return A list containing a single element, `groups`, which holds a vector
 #'   of the unique group names present in the catch data.
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' rsim.fit.list.catch.series(scene)
 #'
 #' @family Fitting functions
 #'
@@ -324,7 +289,7 @@ rsim.fit.list.catch.series <- function(Rsim.scenario){
   
 }
 
-#################################################################################
+
 #' List Biomass Timeseries Groups by Survey Source
 #'
 #' Extracts and groups the unique species or functional groups associated with 
@@ -341,7 +306,10 @@ rsim.fit.list.catch.series <- function(Rsim.scenario){
 #' @return A named list where each element name corresponds to a unique survey
 #'   `Source`, and the contents are character vectors of the `Group` names
 #'   associated with that source.
-#'
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' rsim.fit.list.bio.bysurvey(scene)
+#' 
 #' @family Fitting functions
 #'
 #'@export
@@ -359,7 +327,7 @@ rsim.fit.list.bio.bysurvey <- function(Rsim.scenario){
   
 }
 
-#################################################################################
+
 #' List Biomass Timeseries Groups and Sources
 #'
 #' Extracts all unique groups, survey sources, and combined identifiers from 
@@ -378,6 +346,10 @@ rsim.fit.list.bio.bysurvey <- function(Rsim.scenario){
 #'   * `sources`: A character vector of unique survey sources.
 #'   * `all`: A character vector of unique `"Group:Source"` combinations. These
 #'     are the IDs used by \code{\link{rsim.fit.remove.bio.timeseries}()}.
+#'     
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' rsim.fit.list.bio.series(scene)
 #'
 #' @family Fitting functions
 #'
@@ -393,7 +365,6 @@ rsim.fit.list.bio.series <- function(Rsim.scenario){
   
 }
 
-#################################################################################
 #' Set Catch Fitting Data Weights
 #'
 #' Updates the statistical weighting (`wt`) for specific catch observation timeseries
@@ -411,6 +382,11 @@ rsim.fit.list.bio.series <- function(Rsim.scenario){
 #'
 #' @return The `Rsim.scenario` object with the updated weights applied to
 #'   `Rsim.scenario$fitting$Catch`.
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' scene_w <- rsim.fit.set.catch.wt(scene, group = "Fish", wt = 2)
+#' scene_w$fitting$Catch[, c("Group", "Year", "wt")]
 #'
 #' @family Fitting functions
 #'
@@ -431,7 +407,7 @@ rsim.fit.set.catch.wt <- function(Rsim.scenario, group, wt){
   
 }
 
-#################################################################################
+
 #' Set Biomass Fitting Data Weights
 #'
 #' Updates the statistical weighting (`wt`) for specific biomass observation timeseries
@@ -452,6 +428,11 @@ rsim.fit.set.catch.wt <- function(Rsim.scenario, group, wt){
 #'
 #' @return The `Rsim.scenario` object with the updated weights applied to
 #'   `Rsim.scenario$fitting$Biomass`.
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' scene_w <- rsim.fit.set.bio.wt(scene, group = "Fish", source = "Trawl", wt = 0.5)
+#' scene_w$fitting$Biomass[, c("Group", "Source", "wt")]
 #'
 #' @family Fitting functions
 #'
@@ -473,7 +454,6 @@ rsim.fit.set.bio.wt <- function(Rsim.scenario, group, source, wt){
   
 }
 
-#################################################################################
 #' Set Catchability (q) for Biomass Fitting Data
 #'
 #' Updates the catchability coefficient (`initial_q`) and timeseries `Type` for 
@@ -501,6 +481,12 @@ rsim.fit.set.bio.wt <- function(Rsim.scenario, group, source, wt){
 #'
 #' @return The `Rsim.scenario` object with updated `initial_q` and `Type`
 #'   columns in `Rsim.scenario$fitting$Biomass`.
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' # Directly set q for Fish Trawl survey
+#' scene_q <- rsim.fit.set.q(scene, group = "Fish", source = "Trawl", q = 0.8)
+#' scene_q$fitting$Biomass[, c("Group", "Source", "initial_q", "Type")]
 #'
 #' @family Fitting functions
 #'
@@ -557,7 +543,6 @@ rsim.fit.set.q <- function(Rsim.scenario, group, source, q=NULL, years=NULL, typ
   return(scene)
 }
 
-#################################################################################
 #' Calculate Objective Function for Rsim Model Fit
 #'
 #' Computes the negative log-likelihood (goodness of fit) between an `Rsim` 
@@ -586,6 +571,11 @@ rsim.fit.set.q <- function(Rsim.scenario, group, source, q=NULL, years=NULL, typ
 #'   (`Biomass`, `Catch`) and the total objective score (`tot`).
 #'   If `verbose = FALSE`, returns a single numeric scalar representing the total
 #'   negative log-likelihood.
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' run_out <- rsim.run(scene, method = "AB", years = 1:5)
+#' rsim.fit.obj(scene, run_out, verbose = FALSE)
 #'
 #' @family Fitting functions
 #'
@@ -694,7 +684,7 @@ rsim.fit.obj <- function(Rsim.scenario, Rsim.output, verbose=TRUE){
   }
 }
 
-#################################################################################
+
 #' Extract Summary Table of Model Fits
 #'
 #' Runs the objective function and aggregates the negative log-likelihood fit scores 
@@ -713,6 +703,11 @@ rsim.fit.obj <- function(Rsim.scenario, Rsim.output, verbose=TRUE){
 #'   list. It contains two columns (`Biomass` and `Catch`) representing the
 #'   summed negative log-likelihood fit scores for each group (`NA` for groups
 #'   with no data).
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' run_out <- rsim.run(scene, method = "AB", years = 1:5)
+#' rsim.fit.table(scene, run_out)
 #'
 #' @family Fitting functions
 #'
@@ -727,7 +722,7 @@ rsim.fit.table <- function(Rsim.scenario, Rsim.output){
   return(data.frame(Biomass,Catch))
 }
 
-#################################################################################
+
 #' Extract Objective Function Fits by Species
 #'
 #' Runs the objective function and extracts the detailed, row-by-row fit scores 
@@ -747,6 +742,11 @@ rsim.fit.table <- function(Rsim.scenario, Rsim.output){
 #'
 #' @return A list containing two data frames (`Biomass` and `Catch`) representing
 #'   the detailed observation-level fit data filtered to the requested groups.
+#' 
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' run_out <- rsim.run(scene, method = "AB", years = 1:5)
+#' rsim.fit.obj.species(scene, run_out, species = "Fish")
 #'
 #' @family Fitting functions
 #'
@@ -759,7 +759,7 @@ rsim.fit.obj.species <- function(Rsim.scenario, Rsim.output, species=NULL){
   return(OBJ)
 }
 
-#################################################################################
+
 #' Get Predator-Prey Link Index
 #'
 #' Retrieves the numeric index of a specific predator-prey interaction from the 
@@ -784,6 +784,10 @@ rsim.fit.obj.species <- function(Rsim.scenario, Rsim.output, species=NULL){
 #' @return A numeric scalar (or vector) representing the internal link index
 #'   associated with the specified predator-prey interaction. Returns an empty
 #'   vector if there is no such link.
+#'   
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' get.pp.link(scene, predator = "Fish", prey = "Zoo")
 #'
 #' @family Fitting functions
 #'
@@ -796,7 +800,7 @@ get.pp.link <- function(Rsim.scenario, predator, prey){
   
 }
 
-#################################################################################
+
 #' Apply Fitted Parameters to Rsim Parameters
 #'
 #' Helper function that maps a vector of optimized parameter modifications
@@ -830,6 +834,12 @@ get.pp.link <- function(Rsim.scenario, predator, prey){
 #'   generated by \code{\link{rsim.params}()}.
 #'
 #' @return The `scene.params` object with updated `MzeroMort` and `VV` vectors.
+#' 
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' new_params <- rsim.fit.apply(
+#'   values = 0.5, species = "Fish", vartype = "predvul",
+#'   scene.params = scene$params)
 #'
 #' @family Fitting functions
 #'
@@ -866,7 +876,7 @@ rsim.fit.apply <- function(values, species, vartype, scene.params){
   return(scene.params)
 }
 
-#################################################################################
+
 #' Run Fitted Rsim Simulation and Evaluate Objective Function
 #'
 #' Applies parameter modifications to an `Rsim.scenario`, runs the simulation, and
@@ -911,6 +921,14 @@ rsim.fit.apply <- function(values, species, vartype, scene.params){
 #' * If `verbose = FALSE` and `nll_details = TRUE`: Returns a named list containing
 #'   `total_nll`, `base_error`, and `penalty_term` (unless all `values` are
 #'   `NA`, in which case the single numeric value is returned).
+#' 
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' # Evaluate NLL for a modified predator vulnerability on Fish
+#' rsim.fit.run(
+#'   values = 0.2, species = "Fish", vartype = "predvul",
+#'   Rsim.scenario = scene, run_method = "AB", run_years = 1:5)
+#'   
 #'
 #' @family Fitting functions
 #'
@@ -953,7 +971,7 @@ rsim.fit.run <- function(values,
   }
 } 
 
-#################################################################################
+
 #' Update Rsim Scenario with Fitted Parameters
 #'
 #' Applies fit variables to an `Rsim.scenario`, returning a new scenario object.
@@ -974,6 +992,13 @@ rsim.fit.run <- function(values,
 #'
 #' @return The complete `Rsim.scenario` object with updated vulnerability and
 #'   mortality parameters.
+#'  
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' scene_upd <- rsim.fit.update(
+#'   values = 0.2, species = "Fish", vartype = "predvul",
+#'   Rsim.scenario = scene) 
+#' 
 #'
 #' @family Fitting functions
 #'
@@ -983,7 +1008,7 @@ rsim.fit.update <- function(values, species, vartype, Rsim.scenario){
   return(Rsim.scenario)
 }
 
-#################################################################################
+
 #' Extract Predator-Prey Interaction Table
 #'
 #' Generates a data frame of predator-prey linkages and their 
@@ -1011,6 +1036,10 @@ rsim.fit.update <- function(values, species, vartype, Rsim.scenario){
 #'   * `QQ`: base consumption rate of the link
 #'   * `VV`: vulnerability parameter of the link
 #'   * `DD`: handling time parameter of the link
+#' 
+#' @example inst/examples/rsim_fit_setup.R
+#' @examples
+#' rsim.predprey.table(scene, pred = "Fish")
 #'
 #' @family Fitting functions
 #'

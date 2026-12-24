@@ -83,8 +83,10 @@ frate.table <- function(Rsim.scenario) {
 #' Rpath <- rpath(AB.params)
 #' # Create a 50 yr Rsim scenario
 #' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
-#' # Change value of forcedFRate for Squids in years 3 through 5 to the value of 2 (for all months)
-#' Rsim.scenario.adjusted.fishing <- adjust.fishing(Rsim.scenario, parameter = "ForcedFRate", group = "cod", sim.year = 3:5, value = 2)
+#' # Change value of forcedFRate for Squids in years 3 
+#' # through 5 to the value of 2 (for all months)
+#' Rsim.scenario.adjusted.fishing <- adjust.fishing(Rsim.scenario, 
+#' parameter = "ForcedFRate", group = "cod", sim.year = 3:5, value = 2)
 #' head(Rsim.scenario.adjusted.fishing$fishing$ForcedFRate)
 #'
 #'
@@ -108,7 +110,8 @@ adjust.fishing <- function(
   }
   #if(!group %in% Rsim.scenario$params$spname){stop("Group not found")}
 
-  #Create index in case the number of values is equal to length(sim.year) * length(sim.month)
+  #Create index in case the number of values is equal to 
+  #length(sim.year) * length(sim.month)
   ivalue <- 0
 
   #Loop over years if more than 1 sim.year provided
@@ -122,14 +125,15 @@ adjust.fishing <- function(
           sim.year[iyear]
       )
 
-      #identify what rows correspond to the sim.months - 0 indicates the whole year
+      #identify what rows correspond to the sim.months- 0indicates the whole year
       if (sim.month[1] != 0) {
         year.row <- year.row[1:12 %in% sim.month[imonth]]
       }
 
       #Apply the value to the correct row
       if (length(value) == 1) {
-        #If only 1 value is supplied for multiple years need to only point to that value
+        #If only 1 value is supplied 
+        #for multiple years need to only point to that value
         Rsim.scenario$fishing[[parameter]][year.row, group] <- value
       } else if (sim.month[1] == 0) {
         Rsim.scenario$fishing[[parameter]][year.row, group] <- value[iyear]
@@ -173,7 +177,8 @@ adjust.fishing <- function(
 #' # Create a 50 yr Rsim scenario
 #' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
 #' # Adjust the PBopt parameter for cod. Set to value = 2
-#' Rsim.scenario.adjusted <- adjust.scenario(Rsim.scenario, parameter="PBopt",group = "cod", groupto = "all", value = 2)
+#' Rsim.scenario.adjusted <- adjust.scenario(Rsim.scenario, parameter="PBopt",
+#' group = "cod", groupto = "all", value = 2)
 #'
 #'
 #'@export
@@ -254,8 +259,10 @@ adjust.scenario <- function(
 #' Rpath <- rpath(AB.params)
 #' # Create a 50 yr Rsim scenario
 #' Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
-#' # Adjust the ForcedPrey parameter for cod in year 1 for all months. Change the value to 10
-#' Rsim.scenario.adjusted <- adjust.forcing(Rsim.scenario, parameter="ForcedPrey",group = "cod", sim.year = 1, sim.month=0,value=10)
+#' # Adjust the ForcedPrey parameter for cod in year 1 for all months. 
+#' # Change the value to 10
+#' Rsim.scenario.adjusted <- adjust.forcing(Rsim.scenario, 
+#' parameter="ForcedPrey",group = "cod", sim.year = 1, sim.month=0,value=10)
 #' head(Rsim.scenario.adjusted$forcing$ForcedPrey)
 #'
 #'
@@ -293,7 +300,8 @@ adjust.forcing <- function(
   if (bymonth) {
     Rsim.scenario$forcing[[parameter]][sim.month, group] <- value
   } else {
-    #Create index in case the number of values is equal to length(sim.year) * length(sim.month)
+    #Create index in case the number of values is equal to 
+    #length(sim.year) * length(sim.month)
     ivalue <- 0
 
     #Loop over years if more than 1 sim.year provided

@@ -1,0 +1,21 @@
+utils::globalVariables(c(
+  "Group",
+  "GroupNum",
+  "Last",
+  "Leading",
+  "PBa",
+  "StGroupNum",
+  "StanzaNum",
+  "TL",
+  "VBGF_Ksp",
+  "connections",
+  "pointmap",
+  "pred.id",
+  "pred.x",
+  "pred.y",
+  "prey.id",
+  "prey.x",
+  "prey.y",
+  "type",
+  "x.pos"
+))

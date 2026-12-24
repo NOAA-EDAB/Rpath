@@ -14,8 +14,32 @@
 #'
 #'@return Returns a static \code{Rpath} model that can be supplied to the
 #' \code{rsim.scenario} function.
+#' 
+#'@examples
+#' groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+#' types  <- c(1, 0, 0, 2, 3)
+#' params <- create.rpath.params(group = groups, type = types)
+#'
+#' # Populate model parameters (leave EE as NA so rpath() solves for it)
+#' params$model[, Biomass  := c(10, 5, 2, 100, NA)]
+#' params$model[, PB       := c(100, 15, 1.5, NA, NA)]
+#' params$model[, QB       := c(NA, 45, 5, NA, NA)]
+#' params$model[, BioAcc   := c(0, 0, 0, 0, NA)]
+#' params$model[, Unassim  := c(0, 0.2, 0.2, 0, NA)]
+#' params$model[, Detritus := c(1, 1, 1, 1, 1)]
+#' params$model[, Fleet    := c(0, 0, 0.5, 0, NA)]
+#'
+#' # Populate diet matrix
+#' params$diet[, Zoo  := c(0.8, 0, 0, 0.2, 0)]
+#' params$diet[, Fish := c(0, 1, 0, 0, 0)]
+#'
+#' # Run mass balance
+#' eco <- rpath(params, eco.name = "Toy Ecosystem", eco.area = 1)
+#' print(eco)
+#' 
 #'@import data.table
 #'@export
+#'
 rpath <- function(Rpath.params, eco.name = NA, eco.area = 1) {
   #Need to define variables to eliminate check() note about no visible binding
   Type <- Group <- DetInput <- ProdCons <- PB <- QB <- noB <- noEE <- alive <- noPB <- NULL
@@ -194,7 +218,8 @@ rpath <- function(Rpath.params, eco.name = NA, eco.area = 1) {
     rep(0, ndead),
     geardisc
   )
-  detinputs1 <- colSums(loss * detfate + model[, DetInput])
+  detinputs1 <- colSums(loss * detfate + model[, DetInput]) #FLAG####
+  #detinputs1 <- colSums(loss * detfate) + model[Type == 2, DetInput] #PROPOSED####
   ## end fix
   detdiet <- diet[(nliving + 1):(nliving + ndead), ]
   BQB <- living[, Biomass * QB]
@@ -293,7 +318,7 @@ rpath <- function(Rpath.params, eco.name = NA, eco.area = 1) {
     Group = model[Type < 3, Group],
     PB = model[Type < 3, PB],
     M0 = M0plus,
-    F = gearF[1:(nliving + ndead), ],
+    F = gearF[1:(nliving + ndead), ], #FLAG #### not great to have F 
     M2 = predM
   )
 
@@ -388,9 +413,34 @@ rpath <- function(Rpath.params, eco.name = NA, eco.area = 1) {
 #'
 #'@return Calculates and adds biomass and consumption for trailing stanza groups.
 #'  Also adds weight at age and number at age for multi-staza groups.
+#'@examples
+#' groups   <- c("Phyto", "Zoo", "FishJuv", "FishAdult", "Detritus", "Fleet")
+#' types    <- c(1, 0, 0, 0, 2, 3)
+#' stgroups <- c(NA, NA, "Fish", "Fish", NA, NA)
+#' params   <- create.rpath.params(group = groups, type = types, stgroup = stgroups)
 #'
+#' # Set Biomass and QB for the leading stanza (FishAdult) in the model table
+#' params$model[Group == "FishAdult", `:=`(Biomass = 2, QB = 4)]
+#'
+#' # Populate multistanza group and individual stanza parameters
+#' params$stanzas$stgroups[, `:=`(VBGF_Ksp = 0.3, VBGF_d = 0.66667, Wmat = 0.5, BAB = 0)]
+#' params$stanzas$stindiv[, `:=`(
+#'   First   = c(0, 24),
+#'   Last    = c(23, 400),
+#'   Z       = c(1.5, 0.5),
+#'   Leading = c(FALSE, TRUE)
+#' )]
+#'
+#' # Calculate Biomass and QB for the trailing stanza (FishJuv)
+#' params <- rpath.stanzas(params)
+#' params$model[Group %in% c("FishJuv", "FishAdult"), .(Group, Biomass, QB)]
+#' 
 #'@import data.table
 #'@export
+
+#FLAG####
+# Please review the Rpath.params$stanza vs Rpath.params$stanzas ####
+
 rpath.stanzas <- function(Rpath.params) {
   #Need to define variables to eliminate check() note about no visible binding
   StGroupNum <- First <- StanzaNum <- VBGF_d <- VBGF_Ksp <- Last <- GroupNum <- NULL
@@ -437,7 +487,9 @@ rpath.stanzas <- function(Rpath.params) {
     #(trying 5999 - probably overkill but for safety)
     AGE <- st$First:5999
     mz <- (st$Z + gp$BAB) / 12
-    k <- gp$VBGF_Ksp
+    k <- gp$VBGF_Ksp #FLAG####
+    #Should it be just like the loop below? 
+    #k <- g(p$VBGF_Ksp* 3) / 12 #PROPOSED ####
     d <- gp$VBGF_d
     NN <- shift(cumprod(rep(exp(-1 * mz), length(AGE))), 1, 1.0)
     BB <- NN * (1 - exp(-k * (1 - d) * (AGE)))^(1 / (1 - d))
@@ -546,7 +598,8 @@ rpath.stanzas <- function(Rpath.params) {
     stanzafile[StGroupNum == isp, Cons := qs * Q]
     stanzafile[, QB := Cons / Biomass]
 
-    Rpath.params$stanzas$StGroup[[isp]] <- StGroup
+    Rpath.params$stanzas$StGroup[[isp]] <- StGroup #FLAG ####
+    # I changed to stanza. Please confirm
   }
 
   #Drop extra columns

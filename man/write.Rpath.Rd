@@ -39,13 +39,17 @@ Outputs basic parameters or mortalities from a \code{rpath()} object to a .csv o
 }
 \examples{
 \dontrun{
+tmp_file  <- file.path(tempdir(), "output.csv")
+tmp_file2 <- file.path(tempdir(), "output.RData")
 # Read in Rpath parameter file, generate model object
 x <- rpath(AB.params)
-# Saves basic model parameters for all groups to the root directory of users project
-write.Rpath(x, file = "output.csv", morts = F)
-# Calculates natural mortality (M0), fishing mortality by fleet, and predation mortality by predator (M2) on each group
+# Saves basic model parameters for all groups to the root directory of 
+# users' project
+write.Rpath(x, file = tmp_file, morts = F)
+# Calculates natural mortality (M0), fishing mortality by fleet, 
+#and predation mortality by predator (M2) on each group
 # Writes output to an Rdata file in the root directory of users project
-write.Rpath(x, file = here::here("output.RData"), morts = T)
+write.Rpath(x, file = tmp_file2, morts = T)
 }
 
 }

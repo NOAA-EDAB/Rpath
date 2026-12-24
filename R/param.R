@@ -17,6 +17,18 @@
 #'  R.  Use \code{check.rpath.params()} to ensure parameter files are filled out
 #'  correctly (NOTE: This does not ensure data is correct just that it is
 #'  in the right places).
+#'  
+#' @examples
+#' # Define groups, types (0 = consumer, 1 = producer, 2 = detritus, 3 = fleet),
+#' # and optional multistanza groupings
+#' groups <- c("Phyto", "Zoo", "FishJuv", "FishAdult", "Detritus", "Fleet")
+#' types  <- c(1, 0, 0, 0, 2, 3)
+#' stgroups <- c(NA, NA, "Fish", "Fish", NA, NA)
+#'
+#' # Create the empty parameter shell
+#' params <- create.rpath.params(group= groups, type= types, stgroup= stgroups)
+#' str(params, max.level = 1)
+#'  
 #'@import data.table
 #'@export
 create.rpath.params <- function(group, type, stgroup = NA) {
@@ -179,6 +191,27 @@ create.rpath.params <- function(group, type, stgroup = NA) {
 #'  the logical checks fails. Checks include: verification that all types are represented (e.g. consumer, producer, detrital, and fleet);
 #'  check if input parameters were entered correctly; check if Diet columns sum to 1.
 #'  (NOTE: This does not ensure data is correct just that it is in the right places).
+#'
+#'@examples
+#' groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+#' types  <- c(1, 0, 0, 2, 3)
+#' params <- create.rpath.params(group = groups, type = types)
+#'
+#' # Populate model parameters
+#' params$model[, Biomass := c(10, 5, 2, 100, NA)]
+#' params$model[, PB      := c(100, 15, 1.5, NA, NA)]
+#' params$model[, QB      := c(NA, 45, 5, NA, NA)]
+#' params$model[, BioAcc  := c(0, 0, 0, 0, NA)]
+#' params$model[, Unassim := c(0, 0.2, 0.2, 0, NA)]
+#' params$model[, Detritus := c(1, 1, 1, 1, 1)]
+#' params$model[, Fleet   := c(0, 0, 0.5, 0, NA)]
+#'
+#' # Populate diet matrix (columns for consumers must sum to 1)
+#' params$diet[, Zoo  := c(0.8, 0, 0, 0.2, 0)]
+#' params$diet[, Fish := c(0, 1, 0, 0, 0)]
+#'
+#' # Validate parameter structure
+#' check.rpath.params(params)
 #'
 #'@import data.table
 #'@export
@@ -686,6 +719,24 @@ check.rpath.params <- function(Rpath.params) {
 #'  Rsim.  (NOTE: This does function does not ensure data is correct or in the
 #'  correct locations.Run \code{check.rpath.params()} to ensure the appropriate columns are
 #'  present).
+#'  
+#'@examples
+#' # Create and write temporary CSV files to read back in
+#' groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+#' types  <- c(1, 0, 0, 2, 3)
+#' params <- create.rpath.params(group = groups, type = types)
+#'
+#' tmp_dir <- tempdir()
+#' write.rpath.params(params, eco.name = "toy_eco", path = tmp_dir)
+#'
+#' # Read the CSV files into a new Rpath.params object
+#' params_in <- read.rpath.params(
+#'   modfile  = file.path(tmp_dir, "toy_eco_model.csv"),
+#'   dietfile = file.path(tmp_dir, "toy_eco_diet.csv"),
+#'   pedfile  = file.path(tmp_dir, "toy_eco_pedigree.csv")
+#' )
+#' class(params_in)
+#'  
 #'@export
 read.rpath.params <- function(
   modfile,
@@ -707,7 +758,7 @@ read.rpath.params <- function(
     Rpath.params$stanzas$stgroups <- stanzagroup
     Rpath.params$stanzas$stindiv <- as.data.table(read.csv(
       stanzafile,
-      header = T
+      header = TRUE
     ))
   } else {
     Rpath.params$stanzas$NStanzaGroups <- 0
@@ -768,6 +819,17 @@ read.rpath.params <- function(
 #'@return Outputs a series of .csv files named by the provided eco.name and the
 #'  parameters they represent.  For example the model parameters will be named
 #'  "eco.name_model.csv".
+#'  
+#'@examples
+#' groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+#' types  <- c(1, 0, 0, 2, 3)
+#' params <- create.rpath.params(group = groups, type = types)
+#'
+#' # Write parameter CSVs to a temporary directory (CRAN-safe)
+#' tmp_dir <- tempdir()
+#' write.rpath.params(params, eco.name = "toy_eco", path = tmp_dir)
+#' list.files(tmp_dir, pattern = "^toy_eco_.*\\.csv$")
+#'  
 #'@export
 write.rpath.params <- function(Rpath.params, eco.name, path = '') {
   write.csv(

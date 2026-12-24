@@ -24,6 +24,22 @@ Returns an \code{Rsim.output} object.
 Runs \code{rsim.run} and appends the output to a previous \code{Rsim.output}.
 Currently only works with the Adams-Bashforth numerical integration method (AB).
 }
+\examples{
+
+Rpath <- rpath(AB.params)
+#Create a 50 yr Rsim scenario
+Rsim.scenario <- rsim.scenario(Rpath, AB.params, years = 1:50)
+
+# Run the first 5 years with Adams-Bashforth (AB)
+run1 <- rsim.run(Rsim.scenario, method = "AB", years = 1:10)
+
+# Step the simulation forward through year 50
+run_full <- rsim.step(Rsim.scenario, run1, method = "AB", year.end = 50)
+
+# Verify the appended annual biomass years
+rownames(run_full$annual_Biomass)
+
+}
 \seealso{
 Other Rsim functions:
 \code{\link[=extract.node]{extract.node()}},

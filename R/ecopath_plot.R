@@ -39,10 +39,17 @@
 #'@import graphics
 #'@import utils
 #'@export
-webplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.col = 'grey',
-                    highlight = NULL, highlight.col = c('black', 'red', 'orange'), 
-                    labels = FALSE, label.pos = NULL, label.num = FALSE, label.cex = 1,
-                    fleets = FALSE, type.col = 'black', box.order = NULL) {
+webplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), 
+                    line.col = 'grey',
+                    highlight = NULL, 
+                    highlight.col = c('black', 'red', 'orange'), 
+                    labels = FALSE, 
+                    label.pos = NULL, 
+                    label.num = FALSE, 
+                    label.cex = 1, 
+                    fleets = FALSE, 
+                    type.col = 'black', 
+                    box.order = NULL) {
   web.info <- summarize.for.webplot(Rpath.obj, fleets, box.order)
   
   list2env(web.info, sys.frame(sys.nframe()))
@@ -178,11 +185,19 @@ webplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.col 
 #' @import utils
 #' @export
 #'
-ggwebplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), line.col = 'grey',
-                      highlight = NULL, highlight.col = c('black', 'red', 'orange'), 
-                      labels = FALSE, label.num = FALSE, label.cex = 1,
-                      fleets = FALSE, type.col = 'grey50', box.order = NULL, 
-                      line.alpha = 0.5, point.size = 1, text.size = 5,
+ggwebplot <- function(Rpath.obj, eco.name = attr(Rpath.obj, 'eco.name'), 
+                      line.col = 'grey',
+                      highlight = NULL, 
+                      highlight.col = c('black', 'red', 'orange'), 
+                      labels = FALSE, 
+                      label.num = FALSE, 
+                      label.cex = 1,
+                      fleets = FALSE, 
+                      type.col = 'grey50', 
+                      box.order = NULL, 
+                      line.alpha = 0.5, 
+                      point.size = 1, 
+                      text.size = 5,
                       max.overlaps = 10) {
   # build pointmap and set of connections
   web.info <- summarize.for.webplot(Rpath.obj, fleets, box.order)

@@ -35,6 +35,24 @@ present).
 \description{
 Creates an \code{Rpath.param} object from a series of .csv files.
 }
+\examples{
+# Create and write temporary CSV files to read back in
+groups <- c("Phyto", "Zoo", "Fish", "Detritus", "Fleet")
+types  <- c(1, 0, 0, 2, 3)
+params <- create.rpath.params(group = groups, type = types)
+
+tmp_dir <- tempdir()
+write.rpath.params(params, eco.name = "toy_eco", path = tmp_dir)
+
+# Read the CSV files into a new Rpath.params object
+params_in <- read.rpath.params(
+  modfile  = file.path(tmp_dir, "toy_eco_model.csv"),
+  dietfile = file.path(tmp_dir, "toy_eco_diet.csv"),
+  pedfile  = file.path(tmp_dir, "toy_eco_pedigree.csv")
+)
+class(params_in)
+ 
+}
 \seealso{
 Other Rpath functions:
 \code{\link[=MTI]{MTI()}},

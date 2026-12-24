@@ -19,6 +19,29 @@ Also adds weight at age and number at age for multi-staza groups.
 Uses the leading stanza to calculate the biomass and consumption of other stanzas
 necessary to support the leading stanza.
 }
+\examples{
+groups   <- c("Phyto", "Zoo", "FishJuv", "FishAdult", "Detritus", "Fleet")
+types    <- c(1, 0, 0, 0, 2, 3)
+stgroups <- c(NA, NA, "Fish", "Fish", NA, NA)
+params   <- create.rpath.params(group = groups, type = types, stgroup = stgroups)
+
+# Set Biomass and QB for the leading stanza (FishAdult) in the model table
+params$model[Group == "FishAdult", `:=`(Biomass = 2, QB = 4)]
+
+# Populate multistanza group and individual stanza parameters
+params$stanzas$stgroups[, `:=`(VBGF_Ksp = 0.3, VBGF_d = 0.66667, Wmat = 0.5, BAB = 0)]
+params$stanzas$stindiv[, `:=`(
+  First   = c(0, 24),
+  Last    = c(23, 400),
+  Z       = c(1.5, 0.5),
+  Leading = c(FALSE, TRUE)
+)]
+
+# Calculate Biomass and QB for the trailing stanza (FishJuv)
+params <- rpath.stanzas(params)
+params$model[Group \%in\% c("FishJuv", "FishAdult"), .(Group, Biomass, QB)]
+
+}
 \seealso{
 Other Rpath functions:
 \code{\link[=MTI]{MTI()}},
